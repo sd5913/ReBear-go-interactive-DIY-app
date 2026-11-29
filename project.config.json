@@ -17,9 +17,51 @@
   "compileType": "miniprogram",
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "assets/test-samples"
+      },
+      {
+        "type": "file",
+        "value": "assets/bear-home.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/upload-guide/welcome-bear.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/art/app-icon.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/art/page-bg.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/art/fabric-corners.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/bear-material/temples.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/cashion-material/cashion-uv.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/rabbit-material/rabit-uv.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/cat-material/cat-uv.png"
+      }
+    ],
     "include": []
   },
   "appid": "wxcf62d5d9b23a93e3",
-  "editorSetting": {}
+  "editorSetting": {},
+  "miniprogramRoot": "wechat-app/"
 }

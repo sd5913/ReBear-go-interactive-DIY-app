@@ -1,5 +1,5 @@
-page{background:#fffbf3;color:#50372b;font-family:'Noto Sans SC','Microsoft YaHei',sans-serif}
-.sewing-page{min-height:100vh;padding:0 38.46rpx calc(210rpx + env(safe-area-inset-bottom));background:#fffbf3}
+page{background-color:#fffbf2;color:#50372b;font-family:'Noto Sans SC','Microsoft YaHei',sans-serif}
+.sewing-page{min-height:100vh;padding:0 38.46rpx calc(210rpx + env(safe-area-inset-bottom));background:transparent}
 .sewing-header{display:flex;align-items:center;height:92rpx;border-bottom:2rpx solid #ede2d3}
 .back-button{font-size:58rpx;font-weight:400;padding:0;background:transparent;margin:0 36rpx 0 0;line-height:1;width:36rpx}
 .header-title{font-size:32.7rpx;font-weight:700;flex:1}
@@ -47,3 +47,5 @@ page{background:#fffbf3;color:#50372b;font-family:'Noto Sans SC','Microsoft YaHe
 .fabric-info .view-fabric{width:127rpx!important;min-width:0;flex:0 0 44rpx;margin:auto 0 -3rpx auto!important}
 .modal-heading .close-button{width:44rpx!important;min-width:0;flex:0 0 44rpx;margin:0!important}
 .step-image-box.pattern-box{background:#fffdf8}
+
+.brand .brand-icon{display:inline-block;width:40rpx;height:40rpx;vertical-align:middle}.step-image-box{background:#faf5e9}

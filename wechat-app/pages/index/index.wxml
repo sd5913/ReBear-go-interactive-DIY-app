@@ -3,7 +3,7 @@
   <view class="top-row"><view class="brand">ReBear</view><view class="language-switch"><button class="language-option {{language==='en'?'selected':''}}" data-language="en" bindtap="changeLanguage">EN</button><text>/</text><button class="language-option {{language==='zh'?'selected':''}}" data-language="zh" bindtap="changeLanguage">中文</button></view></view>
   <view class="surface">
     <view class="hero-speech"><view class="hero-speech-headline {{language==='en'?'headline-en':''}}">{{t.headline}}</view><view class="hero-speech-tagline">{{t.tagline}}</view><view class="hero-speech-tail" /></view>
-    <view class="hero"><view class="hero-badge">{{t.badge}}</view><view class="halo"></view><image class="home-bear" src="/assets/bear-home.png" mode="aspectFit"/><view class="floor-stitch">﹏﹏﹏﹏﹏﹏﹏﹏</view></view>
+    <view class="hero"><view class="hero-badge">{{t.badge}}</view><view class="halo"></view><image class="home-bear" src="/assets/art/bear-sitting.png" mode="aspectFit"/><view class="floor-stitch">﹏﹏﹏﹏﹏﹏﹏﹏</view></view>
     <button class="start-button" hover-class="upload-pressed" disabled="{{photoBusy}}" bindtap="startMaking">{{t.start}}</button><view class="note">{{t.note}}</view>
   </view>
   <bottom-nav active="home" language="{{language}}"/>

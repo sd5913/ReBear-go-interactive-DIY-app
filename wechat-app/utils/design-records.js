@@ -1,5 +1,6 @@
 const { getModel, migrateModelDesign } = require('./model-catalog')
 const { validatePlacements } = require('./pattern-placement')
+const { normalizeFabrics } = require('./fabric-assets')
 const STORAGE_KEY = 'rebear-saved-designs'
 
 function clone(value) {
@@ -9,7 +10,11 @@ function clone(value) {
 function listDesigns() {
   const records = wx.getStorageSync(STORAGE_KEY) || []
   if (!Array.isArray(records)) throw new Error('Invalid design storage')
-  return records
+  return records.map(record => {
+    if (!Array.isArray(record.fabrics)) return record
+    const fabrics = normalizeFabrics(record.fabrics)
+    return fabrics === record.fabrics ? record : { ...record, fabrics }
+  })
 }
 
 function findDesign(id) {
@@ -49,7 +54,7 @@ function saveDesign(name, design, fabrics, id, modelId = 'bear', thumbnail = '')
     thumbnailVersion: thumbnail ? 2 : 0,
     thumbnail: thumbnail || previous?.thumbnail || model.thumbnail || '',
     // Each saved scheme owns its fabric references, dimensions and measured placement.
-    fabrics: clone(fabrics.filter(fabric => used.has(fabric.id)))
+    fabrics: clone(normalizeFabrics(fabrics.filter(fabric => used.has(fabric.id))))
   }
   if (!record.name) throw new Error('Name required')
   const updated = previous ? records.map(item => item.id === id ? record : item) : [record, ...records]

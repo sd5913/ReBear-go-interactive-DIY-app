@@ -3,6 +3,7 @@ const { findDesign, designView } = require('../../../utils/design-records')
 const { getModel, pieceMask } = require('../../../utils/model-catalog')
 const { fabricDimensions } = require('../../../utils/seam-allowance')
 const { pieceSeams } = require('../../../utils/pattern-placement')
+const { sewingArt } = require('../../../utils/art-assets')
 
 const copy = {
   zh: {
@@ -28,7 +29,6 @@ const copy = {
     finishText: 'You can reopen this guide from the design details at any time.', confirm: 'Done'
   }
 }
-const images = ['pattern', 'cut', 'sew', 'stuff', 'assemble']
 const progressWidths = [52, 86, 124, 223, 286].map(width => width / 346 * 100)
 
 Page({
@@ -82,7 +82,7 @@ Page({
     const number = String(step + 1).padStart(2, '0')
     this.setData({
       step, number, progress: progressWidths[step], selectedMaterial: null,
-      stepImage: this.data.modelId === 'cushion' ? '/assets/cushion-pattern.png' : (this.data.modelId === 'rabbit' || this.data.modelId === 'cat') && step === 0 ? getModel(this.data.modelId).uvAtlas : '/package-sewing/assets/' + images[step] + '.png',
+      stepImage: sewingArt(this.data.modelId, step),
       title: this.data.t.titles[step], description: this.data.t.descriptions[step],
       nextText: this.data.t.next[step]
     })

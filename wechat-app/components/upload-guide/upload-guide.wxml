@@ -1,7 +1,7 @@
 <view wx:if="{{visible}}" class="guide-mask" catchtouchmove="stop" catchtap="stop">
  <view class="guide-dialog" role="dialog" aria-modal="true" aria-label="{{t.counter}}" catchtap="stop">
   <scroll-view class="guide-scroll {{step===0?'welcome-scroll':''}}" scroll-y="{{true}}" scroll-into-view="guide-step-{{step}}">
-   <view id="guide-step-{{step}}"><view wx:if="{{step===0}}" class="welcome"><image class="welcome-bear" src="{{artRoot}}welcome-bear.png" mode="aspectFit"/><view class="speech-bubble">{{t.welcome}}</view><view class="welcome-dots"><view class="welcome-dot"></view><view class="welcome-dot"></view><view class="welcome-dot"></view><view class="welcome-dot"></view></view></view>
+   <view id="guide-step-{{step}}"><view wx:if="{{step===0}}" class="welcome"><image class="welcome-bear" src="/assets/art/bear-wave.png" mode="aspectFit"/><view class="speech-bubble">{{t.welcome}}</view><view class="welcome-dots"><view class="welcome-dot"></view><view class="welcome-dot"></view><view class="welcome-dot"></view><view class="welcome-dot"></view></view></view>
    <view wx:else class="guide-step">
     <view class="guide-title">{{t.steps[step-1].title}}</view>
     <view class="guide-body">{{t.steps[step-1].body}}</view>

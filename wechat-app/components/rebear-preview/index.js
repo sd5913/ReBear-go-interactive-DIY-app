@@ -1,5 +1,6 @@
 const {createBear}=require('./engine');
 const {getModel}=require('../../utils/model-catalog');
+const {resolveFabricImage}=require('../../utils/fabric-assets');
 
 const copy={
   zh:{viewHint:'拖动小熊查看各个角度。',front:'看正面',back:'看背面',hint:'拖动小熊旋转，也可以把下方布料拖到熊身上。',error:'3D 预览暂时无法开启，仍可继续摆放裁片。',texture:'有布料图片无法加载，请返回布料页检查照片。'},
@@ -154,7 +155,7 @@ Component({
     },
     syncFabrics(){
       if(!this.bear)return;
-      const fabrics=new Map(this.data.fabrics.map(f=>[f.id,f.image]));
+      const fabrics=new Map(this.data.fabrics.map(f=>[f.id,resolveFabricImage(f.image)]));
       for(const [id,entry] of this.textures){
         if(fabrics.get(id)!==entry.path){
           this.bear.removeImage(id);

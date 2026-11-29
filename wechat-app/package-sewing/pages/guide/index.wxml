@@ -3,7 +3,7 @@
   <view class="sewing-header">
     <button class="back-button" bindtap="back" aria-label="{{t.previous}}">‹</button>
     <text class="header-title">{{t.title}}</text>
-    <view class="brand"><text class="brand-icon">♧</text> ReBear</view>
+    <view class="brand"><image class="brand-icon" src="/assets/art/icon-sewing.png" mode="aspectFit"/> ReBear</view>
   </view>
   <block wx:if="{{record}}">
     <view class="guide-intro">
@@ -17,7 +17,7 @@
       <view class="step-tag">STEP {{number}}</view>
       <view class="step-title">{{title}}</view>
       <view class="step-description">{{description}}</view>
-      <view class="step-image-box {{step === 0 ? 'pattern-box' : ''}}"><image class="step-image {{step === 0 ? 'pattern-image' : ''}}" src="{{stepImage}}" mode="scaleToFill" bindtap="previewImage" aria-label="{{title}}"/></view>
+      <view class="step-image-box {{step === 0 ? 'pattern-box' : ''}}"><image class="step-image {{step === 0 ? 'pattern-image' : ''}}" src="{{stepImage}}" mode="aspectFit" bindtap="previewImage" aria-label="{{title}}"/></view>
     </view>
     <block wx:if="{{step === 0}}">
       <view wx:for="{{materials}}" wx:key="id" class="fabric-card">

@@ -1,0 +1,108 @@
+{
+  "source": "ReBear-整套美术资产-2026-11-25-2",
+  "assets": [
+    {
+      "source": "01_小熊IP与产品/小熊_坐姿微笑_透明.png",
+      "output": "assets/art/bear-sitting.png",
+      "sha256": "5be8e40b4190c99170f55010a69113b17ad7381cb60d45ea8031e7ec659f72d3"
+    },
+    {
+      "source": "01_小熊IP与产品/小熊_站姿挥手_透明.png",
+      "output": "assets/art/bear-wave.png",
+      "sha256": "ddabe03c2a0eb16dc28c1e01eb8d9694f4af11d973ca8e0d13ef41607b2e5c1d"
+    },
+    {
+      "source": "01_小熊IP与产品/小熊_APP图标_透明.png",
+      "output": "assets/art/app-icon.png",
+      "sha256": "1dea8cfa69078f30bc9c0f3126711136d26c016510be89805087435dd280d60c"
+    },
+    {
+      "source": "04_底纹与背景/页面完整底图_奶油纸张与淡菱格_390x844.png",
+      "output": "assets/art/page-bg.png",
+      "sha256": "9492c1aed1f955743dcbb14e69e740e857564ea1aaa288ede7c0584a4056f0a9"
+    },
+    {
+      "source": "07_测量与裁片部件/布料四角圈选.png",
+      "output": "assets/art/fabric-corners.png",
+      "sha256": "2ff6e7629944d0eefe702b930f1090b497137c6d514efc15595fa0d09356e934"
+    },
+    {
+      "source": "02_IP图标/首页_线轴熊.png",
+      "output": "assets/art/icon-home.png",
+      "sha256": "19d8e19e79ad30e75d6906512ff39a542fb39f286037aae8ed266c1ffff4f695"
+    },
+    {
+      "source": "02_IP图标/布料_蓝格拼布.png",
+      "output": "assets/art/icon-fabric.png",
+      "sha256": "e0cd4035b7c7fd698751bd10dd1c71fac045c85804b45f3aa3781b89ed51776c"
+    },
+    {
+      "source": "02_IP图标/设计稿_熊耳纸样.png",
+      "output": "assets/art/icon-design.png",
+      "sha256": "81dd2ea60ae2b8c9ad83685fe1ae0fbd6690ca3266c5ea1275faff3d54d22e68"
+    },
+    {
+      "source": "02_IP图标/测量_纽扣软尺.png",
+      "output": "assets/art/icon-measure.png",
+      "sha256": "e2fefa2f4b657449bed65152af66e80d7d6e579c0097f0cd38779ff0ebcf6c24"
+    },
+    {
+      "source": "02_IP图标/上传_熊耳相机.png",
+      "output": "assets/art/icon-upload.png",
+      "sha256": "db65322656d69e52d347df40f713fcf2ea2ebd5d6099148b90cae51adfa58353"
+    },
+    {
+      "source": "02_IP图标/缝制_线轴针线.png",
+      "output": "assets/art/icon-sewing.png",
+      "sha256": "37e7fdffa16049c71a59b2e76de877661a93835ac86348e144ba285a7ad4a6c2"
+    },
+    {
+      "source": "06_缝制步骤示意/02_裁剪.png",
+      "output": "package-sewing/assets/cut.png",
+      "sha256": "b74fa06a756b5891a88db5180baffc1c72413c64ee184e5affab19efee827c1d"
+    },
+    {
+      "source": "06_缝制步骤示意/03_缝合.png",
+      "output": "package-sewing/assets/sew.png",
+      "sha256": "3227bf5142fb4b113df15a42aa908f585e3f8fe97b64fd42346410926f928a2e"
+    },
+    {
+      "source": "06_缝制步骤示意/04_填充.png",
+      "output": "package-sewing/assets/stuff.png",
+      "sha256": "5b6a32c67ba61ce26fa00c339018a7ffa9a3dc4e152d656e110c6189846e717a"
+    },
+    {
+      "source": "06_缝制步骤示意/05_组装.png",
+      "output": "package-sewing/assets/assemble.png",
+      "sha256": "fc2309acc4e7333fcae2da907c9f61db853185eab7bfdb6e4ecaeadfb7e44aa4"
+    },
+    {
+      "source": "05_布料纹理/高保真JPG/蓝白格纹_当前示例.jpg",
+      "output": "assets/art/fabric-checks.jpg",
+      "sha256": "078f931f601b78752a65b6c9b01a1a1e2a627009be9298535db8e8b6ca5a0353"
+    },
+    {
+      "source": "05_布料纹理/高保真JPG/蓝米条纹_当前示例.jpg",
+      "output": "assets/art/fabric-stripes.jpg",
+      "sha256": "be9d0c9fe955a980a573c84cb4afd514e273b8f2cad44b3b019a52fd29778ac0"
+    },
+    {
+      "source": "05_布料纹理/高保真JPG/蓝米条纹_当前示例.jpg",
+      "output": "assets/sample-stripes.png",
+      "sha256": "4203a473fcc35c1ffa05f3043eb4498528a79a0f684545ed3d88913b73d2937e"
+    }
+  ],
+  "derived": [
+    "assets/art/bear-avatar.png",
+    "assets/art/*-pattern.png",
+    "package-sewing/assets/pattern.png",
+    "package-sewing/assets/{cushion,rabbit,cat}-*.png",
+    "assets/upload-guide/{upload,photo}.png",
+    "assets/upload-guide/{a4,fabric}.gif",
+    "styles/art-background.wxss"
+  ],
+  "preserved": [
+    "assets/ip-bear.png",
+    "all model thumbnails, GLB, UV and production cutting masks"
+  ]
+}

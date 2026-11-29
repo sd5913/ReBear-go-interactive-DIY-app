@@ -1,11 +1,12 @@
+<import src="../../templates/upload-sheet.wxml"/>
 <view class="fabric-page">
   <block wx:if="{{!editing}}">
     <view class="fabric-guide">
       <view class="fabric-guide-dialog"><text>{{t.uploadPrompt}}</text><view class="fabric-guide-tail" /></view>
-      <view class="fabric-guide-avatar"><image class="fabric-guide-avatar-image" src="/assets/ip-bear.png" mode="aspectFit" /></view>
+      <view class="fabric-guide-avatar"><image class="fabric-guide-avatar-image" src="/assets/art/bear-avatar.png" mode="aspectFit" /></view>
     </view>
     <view wx:if="{{!items.length}}" class="empty paper-card">
-      <rb-bear />
+      <image class="empty-bear-image" src="/assets/art/bear-sitting.png" mode="aspectFit"/>
       <view class="empty-title">{{t.empty}}</view>
       <view class="empty-hint">{{t.emptyHint}}</view>
     </view>
@@ -44,8 +45,7 @@
   <view class="sheet" catchtap="stop">
     <view class="sheet-handle"></view>
     <block wx:if="{{sheet==='photo'}}">
-      <view class="sheet-title">{{t.photoTitle}}</view>
-      <view class="sheet-text">{{t.photoHint}}</view><button class="dark" data-source="camera" bindtap="choosePhoto">{{t.camera}}</button><button data-source="album" bindtap="choosePhoto">{{t.album}}</button><button data-mode="manual" bindtap="choosePhoto">{{t.manual}}</button><button bindtap="sample">{{t.sample}}</button><button bindtap="closeSheet">{{t.cancelSheet}}</button>
+      <template is="upload-sheet" data="{{t, language}}"/>
     </block>
     <block wx:else>
       <view class="sheet-title">{{t.deleteTitle}}</view>

@@ -2,7 +2,7 @@
 <view class="design-page with-nav {{managing ? 'managing' : ''}}">
   <view class="design-intro">
     <view class="design-dialog"><text>{{t.savedHere}}</text><view class="design-dialog-tail" /></view>
-    <view class="design-avatar"><image class="design-avatar-image" src="/assets/ip-bear.png" mode="aspectFit" /></view>
+    <view class="design-avatar"><image class="design-avatar-image" src="/assets/art/bear-avatar.png" mode="aspectFit" /></view>
   </view>
   <view class="muted">{{records.length ? t.savedPrefix + records.length + t.savedSuffix : t.noSaved}}</view>
   <view wx:if="{{error}}" class="muted">{{error}}</view>
@@ -17,7 +17,7 @@
       <view wx:if="{{!managing}}" class="card-actions"><button data-id="{{item.id}}" bindtap="edit">{{t.edit}}</button><button data-id="{{item.id}}" bindtap="remove">{{t.remove}}</button></view>
     </view>
   </view>
-  <view wx:else class="empty-state"><rb-bear/><view class="dialog-title">{{t.empty}}</view><view class="muted">{{t.emptyHint}}</view><button class="action primary" bindtap="upload">{{t.upload}}</button></view>
+  <view wx:else class="empty-state"><image class="empty-bear-image" src="/assets/art/bear-sitting.png" mode="aspectFit"/><view class="dialog-title">{{t.empty}}</view><view class="muted">{{t.emptyHint}}</view><button class="action primary" bindtap="upload">{{t.upload}}</button></view>
   <view wx:if="{{managing}}" class="bulk-actions"><text>{{t.selectedPrefix}}{{selectedIds.length}}{{t.selectedSuffix}}</text><button disabled="{{!selectedIds.length}}" bindtap="removeSelected">{{t.deleteSelected}}</button></view>
 </view>
 <bottom-nav active="designs" language="{{language}}"/>

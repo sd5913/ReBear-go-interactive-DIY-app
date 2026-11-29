@@ -58,13 +58,7 @@
   box-shadow: 0 4rpx 12rpx rgba(105, 72, 45, .12);
 }
 
-.guide-bear-image {
-  position: absolute;
-  top: 0;
-  left: -42rpx;
-  width: 210rpx;
-  height: 177rpx;
-}
+.guide-bear-image{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
 
 .guide-sparkle {
   position: absolute;
@@ -79,7 +73,7 @@
   position: relative;
   margin: 0 -16rpx;
   padding: 0;
-  background: #fffbf2;
+  background: transparent;
 }
 
 .fabrics {

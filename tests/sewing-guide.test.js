@@ -43,3 +43,30 @@ test('missing saved design is shown as unavailable',()=>{
   page.onLoad({id:'gone'})
   assert.ok(page.data.error)
 })
+
+test('each current model loads five existing illustrations and restores the selected step', () => {
+  const fs = require('node:fs')
+  const path = require('node:path')
+  const { patternArt } = require('../wechat-app/utils/art-assets')
+  for (const modelId of ['bear', 'cushion', 'rabbit', 'cat']) {
+    const writes = new Map()
+    const record = { id: 'art-' + modelId, updatedAt: 1, modelId, fabrics: [], design: {} }
+    global.wx = {
+      getStorageSync(key) { return key === 'rebear-saved-designs' ? [record] : writes.get(key) },
+      setStorageSync(key, value) { writes.set(key, value) },
+      setNavigationBarTitle() {}, getWindowInfo: () => ({ statusBarHeight: 44 }), pageScrollTo() {}
+    }
+    const page = { ...spec, data: { ...spec.data }, setData(data) { Object.assign(this.data, data) } }
+    page.onLoad({ id: record.id })
+    const images = new Set()
+    for (let step = 0; step < 5; step++) {
+      page.showStep(step)
+      images.add(page.data.stepImage)
+      assert.ok(fs.existsSync(path.join(__dirname, '../wechat-app', page.data.stepImage)), page.data.stepImage)
+    }
+    assert.equal(images.size, 5, modelId + ' must not reuse its pattern for every stage')
+    assert.ok(fs.existsSync(path.join(__dirname, '../wechat-app', patternArt(modelId))))
+    page.onLoad({ id: record.id })
+    assert.equal(page.data.step, 4)
+  }
+})

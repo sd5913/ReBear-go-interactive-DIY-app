@@ -7,6 +7,6 @@
 .design-dialog{position:relative;box-sizing:border-box;display:flex;flex:1;min-height:94rpx;align-items:center;padding:20rpx 24rpx;border:2rpx solid #e7c99f;border-radius:24rpx;background:#fff7e7;box-shadow:0 4rpx 12rpx rgba(105,72,45,.08);color:#654637;font-size:28rpx;font-weight:600;line-height:1.45}
 .design-dialog-tail{position:absolute;top:50%;right:-10rpx;width:18rpx;height:18rpx;box-sizing:border-box;transform:translateY(-50%) rotate(45deg);border-top:2rpx solid #e7c99f;border-right:2rpx solid #e7c99f;background:#fff7e7}
 .design-avatar{position:relative;box-sizing:border-box;flex:0 0 128rpx;width:128rpx;height:128rpx;overflow:hidden;border:2rpx solid #e7c99f;border-radius:50%;background:#f8e7c1;box-shadow:0 4rpx 12rpx rgba(105,72,45,.12)}
-.design-avatar-image{position:absolute;left:-62rpx;top:-24rpx;width:268rpx;height:211rpx;max-width:none}
+.design-avatar-image{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none}
 
 .thumbnail-repair-host{position:fixed;left:-10000px;top:0;width:320px;pointer-events:none}

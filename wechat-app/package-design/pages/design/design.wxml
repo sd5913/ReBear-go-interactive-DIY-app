@@ -5,7 +5,7 @@
       <view class="guide-bubble-tail" />
     </view>
     <view class="guide-bear-face">
-      <image class="guide-bear-image" src="/package-design/assets/bear-material/guide-character.png" mode="aspectFit" />
+      <image class="guide-bear-image" src="/assets/art/bear-avatar.png" mode="aspectFit" />
       <text class="guide-sparkle">✦</text>
     </view>
   </view>

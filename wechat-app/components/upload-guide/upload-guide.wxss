@@ -15,3 +15,5 @@
 .guide-arrow-icon::after{position:absolute;top:50%;right:0;width:19rpx;height:19rpx;box-sizing:border-box;transform:translateY(-50%) rotate(45deg);border-top:6rpx solid #795540;border-right:6rpx solid #795540;content:''}
 .guide-arrow-left{transform:rotate(180deg)}
 .guide-skip{margin:0;padding:12rpx 8rpx;background:transparent;color:#88715c;font-size:22rpx;line-height:1.4;font-weight:400}
+
+.guide-dialog{border:2rpx solid #deceb9;background:#fffbf2}.guide-title{color:#4d3429}.guide-illustration{background:#faf5e9}.speech-bubble{background:#fff7e7}.guide-hint{background:#edf0e5}

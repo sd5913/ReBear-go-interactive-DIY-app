@@ -76,6 +76,7 @@ const copy = {
 };
 
 const { texturePlacement, validatePlacements } = require('../../../utils/pattern-placement');
+const { normalizeFabrics } = require('../../../utils/fabric-assets');
 
 const { findDesign, saveDesign } = require('../../../utils/design-records');
 const { getModel, draftKey, activeModelId, migrateModelDesign, pieceLayout, fabricLayout, pieceMask, pieceSize } = require('../../../utils/model-catalog');
@@ -251,6 +252,7 @@ Page({
   },
 
   refreshFabrics() {
+    this.library = normalizeFabrics(this.library);
     const items = this.library
       .map((f, index) => ({
         ...f,
