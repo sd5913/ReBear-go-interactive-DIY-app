@@ -10,22 +10,36 @@
       <view class="eyebrow">{{brandText}}</view>
       <view class="guide-heading">{{t.heading}}</view>
       <view class="guide-subtitle">{{t.subtitle}}</view>
-      <view class="progress-row"><view class="progress-track"><view class="progress-fill" style="width:{{progress}}%"></view></view><view class="progress-count">{{number}} / 05</view></view>
-      <view class="stage-nav"><text wx:for="{{t.stages}}" wx:key="*this">{{item}}</text></view>
     </view>
-    <view class="step-card">
-      <view class="step-tag">STEP {{number}}</view>
-      <view class="step-title">{{title}}</view>
-      <view class="step-description">{{description}}</view>
-      <view class="step-image-box {{step === 0 ? 'pattern-box' : ''}}"><image class="step-image {{step === 0 ? 'pattern-image' : ''}}" src="{{stepImage}}" mode="aspectFit" bindtap="previewImage" aria-label="{{title}}"/></view>
-    </view>
-    <block wx:if="{{step === 0}}">
-      <view wx:for="{{materials}}" wx:key="id" class="fabric-card">
-        <image class="fabric-image" src="{{item.image}}" mode="aspectFill"/>
-        <view class="fabric-info"><view class="fabric-name">{{item.displayName}}</view><view class="fabric-size">{{item.width}} × {{item.height}} cm</view><button class="view-fabric" data-index="{{index}}" bindtap="openMaterial">{{t.view}}</button></view>
+    <view class="step-list">
+      <view wx:for="{{steps}}" wx:key="number" class="step-card">
+        <view class="step-tag">STEP {{item.number}}</view>
+        <view class="step-title">{{item.title}}</view>
+        <view class="step-description">{{item.description}}</view>
+        <view wx:if="{{item.images.length}}" class="step-image-box {{index === 0 ? 'pattern-box' : ''}}">
+          <image class="step-image {{index === 0 ? 'pattern-image' : ''}}" src="{{item.currentImage}}" mode="aspectFit" aria-label="{{item.title}}"/>
+          <block wx:if="{{item.images.length > 1}}">
+            <button wx:if="{{item.imageIndex > 0}}" class="image-arrow image-arrow-left" data-step-index="{{index}}" bindtap="showPreviousStepImage" aria-label="{{t.previousImage}}"></button>
+            <button wx:if="{{item.imageIndex < item.images.length - 1}}" class="image-arrow image-arrow-right" data-step-index="{{index}}" bindtap="showNextStepImage" aria-label="{{t.nextImage}}"></button>
+            <view class="image-counter">{{item.imageIndex + 1}} / {{item.images.length}}</view>
+          </block>
+        </view>
+        <block wx:if="{{index === 0}}">
+          <view wx:for="{{materials}}" wx:for-item="material" wx:key="id" class="fabric-card">
+            <view class="fabric-name">{{t.fabric}} · {{material.displayName}}</view>
+            <view class="fabric-preview-row">
+              <image class="fabric-image" src="{{material.image}}" mode="aspectFill"/>
+              <view class="fabric-info">
+                <view class="fabric-size">{{material.width}} × {{material.height}} cm</view>
+                <view class="fabric-parts">{{material.parts}}</view>
+                <button class="view-fabric" data-index="{{index}}" bindtap="openMaterial">{{t.view}}</button>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view class="step-tip"><text>{{t.tipLabel}}</text>{{t.tips[index]}}</view>
       </view>
-    </block>
-    <view class="step-footer"><button class="previous" bindtap="previous">{{t.previous}}</button><button class="next" bindtap="next">{{nextText}}</button></view>
+    </view>
   </block>
   <view wx:else class="missing"><view>{{error}}</view><button bindtap="backToDesigns">{{t.back}}</button></view>
 </view>

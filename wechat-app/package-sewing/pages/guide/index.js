@@ -7,32 +7,59 @@ const { sewingArt } = require('../../../utils/art-assets')
 
 const copy = {
   zh: {
-    title: '缝纫指导', heading: '跟着步骤，把小熊缝起来', subtitle: '慢慢来，每一步都很简单。',
-    stages: ['预览', '裁剪', '缝合', '填充', '收口'],
-    titles: ['预览图纸与布料', '确认并裁剪布片', '缝合耳朵、身体与头部', '各部件填充珍珠棉', '最终组装'],
-    descriptions: ['查看确认图纸与布料的对应关系。', '先按照纸样检查各个部位，正反面不要放错，进行裁剪。',
-      '两片布料正面相对，沿边缘缝合，记得留翻口。', '翻口用藏针法缝合', '胳膊和腿分别用纽扣贯穿缝固定'],
-    next: ['下一步：裁剪布片  ›', '下一步：部件缝合  ›', '下一步：填充棉花  ›', '下一步：收口组装  ›', '完成！'],
-    previous: '上一步', view: '查看', modalTitle: '按照对应位置裁剪', fabric: '布料', close: '关闭',
-    missing: '找不到此设计，请返回设计库。', back: '返回设计库', finishTitle: '制作指南已完成',
-    finishText: '可以随时从设计详情重新打开指南。', confirm: '完成'
+    title: '缝纫指导', heading: '跟着步骤，把小熊缝起来', subtitle: '慢慢来，每一步都很简单。共 5 个步骤',
+    titles: ['预览图纸与布料', '裁剪布片', '缝合各个部位', '填充与组装', '整理与收口'],
+    descriptions: ['先确认纸样数量、布料种类和各部位的对应关系。',
+      '将纸样平整放在布料上，沿边缘描画并剪下对应布片。',
+      '按照头部、耳朵、身体、手脚等部位逐一缝合。',
+      '将缝好的部件翻到正面，适量填充棉花，再组合身体。',
+      '藏针缝合翻口，整理多余线头。'],
+    tipLabel: '小提示', tips: ['先把相同部位的纸样归类摆放，避免遗漏。',
+      '注意布料正反面与裁片方向，剪裁时预留缝份。',
+      '缝线尽量保持均匀，转弯处放慢速度。',
+      '棉花不要一次塞太多，保持小熊外形均匀。',
+      '检查缝合口，藏针收口，整理线头。'],
+    previous: '返回', previousImage: '上一张图片', nextImage: '下一张图片', view: '查看', modalTitle: '按照对应位置裁剪', fabric: '布料', close: '关闭',
+    missing: '找不到此设计，请返回设计库。', back: '返回设计库'
   },
   en: {
-    title: 'Sewing Guide', heading: 'Let’s sew your bear together', subtitle: 'Take your time, one step at a time.',
-    stages: ['Preview', 'Cut', 'Sew', 'Stuff', 'Close'],
-    titles: ['Review patterns and fabrics', 'Check and cut the pieces', 'Sew ears, body and head', 'Stuff each part', 'Final assembly'],
-    descriptions: ['Check how each pattern matches your fabrics.', 'Check each piece and its right and wrong sides before cutting.',
-      'Place right sides together and sew, leaving a turning opening.', 'Close the openings with a ladder stitch.', 'Secure the arms and legs with button joints.'],
-    next: ['Next: cut the pieces  ›', 'Next: sew the parts  ›', 'Next: add stuffing  ›', 'Next: close and assemble  ›', 'Finish!'],
-    previous: 'Previous', view: 'View', modalTitle: 'Cut at the assigned positions', fabric: 'Fabric', close: 'Close',
-    missing: 'This design is unavailable. Return to your designs.', back: 'Back to Designs', finishTitle: 'Guide complete',
-    finishText: 'You can reopen this guide from the design details at any time.', confirm: 'Done'
+    title: 'Sewing Guide', heading: 'Let’s sew your bear together', subtitle: 'Take your time, one step at a time · 5 steps',
+    titles: ['Review patterns and fabrics', 'Cut the fabric pieces', 'Sew the body parts', 'Stuff and assemble', 'Close the openings'],
+    descriptions: ['Check the pattern pieces, fabrics and their assignments.',
+      'Lay each pattern flat, trace around it and cut out the matching fabric.',
+      'Sew the head, ears, body, arms and legs one by one.',
+      'Turn each sewn piece right side out, add stuffing and assemble the body.',
+      'Close each opening with a ladder stitch and trim loose threads.'],
+    tipLabel: 'Tip', tips: ['Group the pattern pieces by body part before cutting.',
+      'Check the fabric right side and pattern direction; leave a seam allowance.',
+      'Keep stitches even and slow down around curves.',
+      'Add stuffing gradually to keep the bear evenly shaped.',
+      'Check every opening, close it neatly and secure loose threads.'],
+    previous: 'Back', previousImage: 'Previous image', nextImage: 'Next image', view: 'View', modalTitle: 'Cut at the assigned positions', fabric: 'Fabric', close: 'Close',
+    missing: 'This design is unavailable. Return to your designs.', back: 'Back to Designs'
   }
 }
-const progressWidths = [52, 86, 124, 223, 286].map(width => width / 346 * 100)
+
+const bearTutorialImages = [
+  [],
+  ['/package-sewing/assets/guide-pattern.jpg'],
+  [
+    '/package-sewing/assets/guide-sew-pieces.jpg',
+    '/package-sewing/assets/guide-sew-body-detail.jpg',
+    '/package-sewing/assets/guide-sew-body.jpg',
+    '/package-sewing/assets/guide-sew-body-shell.jpg'
+  ],
+  [
+    '/package-sewing/assets/guide-stuff-head.jpg',
+    '/package-sewing/assets/guide-sew-body-shell.jpg',
+    '/package-sewing/assets/guide-assembly-detail.jpg',
+    '/package-sewing/assets/guide-assembly.jpg'
+  ],
+  ['/package-sewing/assets/guide-complete-bear.jpg']
+]
 
 Page({
-  data: { t: copy.en, language: 'en', record: null, step: 0, materials: [], selectedMaterial: null, selectedPieces: [], selectedSeams: [], boardWidth: 0, boardHeight: 0, error: '' },
+  data: { t: copy.en, language: 'en', record: null, steps: [], materials: [], selectedMaterial: null, selectedPieces: [], selectedSeams: [], boardWidth: 0, boardHeight: 0, error: '' },
   onLoad(options) {
     const language = getLanguage()
     const t = copy[language]
@@ -45,14 +72,14 @@ Page({
       const view = designView(record.design, record.fabrics, model.parts[language], t.fabric, model.id)
       this.progressKey = 'rebear-sewing-progress-' + record.id
       const saved = wx.getStorageSync(this.progressKey)
-      const step = saved?.updatedAt === record.updatedAt && Number.isInteger(saved.step) ? Math.max(0, Math.min(4, saved.step)) : 0
+      this.restoreScrollTop = saved?.updatedAt === record.updatedAt && Number.isFinite(saved.scrollTop) ? Math.max(0, saved.scrollTop) : 0
       const window = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
       const topInset = window.statusBarHeight || 0
       // Leave the WeChat capsule its own top row on custom navigation pages.
       this.setData({
         t, language, record, modelId: model.id, materials: view.materials,
         topInset,
-        brandText: language === 'en' ? 'MAKE YOUR ' + model.names.en.toUpperCase() : model.names.zh + '手作',
+        brandText: 'MAKE YOUR ' + model.names.en.toUpperCase(),
         ...(model.id === 'cushion' ? { t: { ...t,
           heading: language === 'en' ? 'Let’s sew your cushion together' : '跟着步骤，把坐垫缝起来',
           titles: language === 'en' ? ['Review patterns and fabrics', 'Check and cut the pieces', 'Join the sides, top and bottom', 'Stuff the cushion', 'Close the turning opening']
@@ -75,31 +102,47 @@ Page({
             : [t.descriptions[0], t.descriptions[1], '头部、身体的正反面裁片分别对应缝合。', '翻到正面，分别填入珍珠棉。', '将头部与身体组装，并用藏针法封闭翻口。']
         }} : {})
       })
-      this.showStep(step)
+      const stepCopy = this.data.t
+      this.setData({
+        steps: stepCopy.titles.map((title, index) => ({
+          number: String(index + 1).padStart(2, '0'),
+          title,
+          description: stepCopy.descriptions[index],
+          images: model.id === 'bear'
+            ? index === 0
+              ? (view.materials.length ? [] : ['/assets/art/fabric-checks.jpg'])
+              : bearTutorialImages[index]
+            : [sewingArt(model.id, index)],
+          imageIndex: 0,
+          currentImage: model.id === 'bear'
+            ? index === 0
+              ? (view.materials.length ? '' : '/assets/art/fabric-checks.jpg')
+              : bearTutorialImages[index][0]
+            : sewingArt(model.id, index)
+        }))
+      })
     } catch (_) { this.setData({ t, language, error: t.missing }) }
   },
-  showStep(step) {
-    const number = String(step + 1).padStart(2, '0')
-    this.setData({
-      step, number, progress: progressWidths[step], selectedMaterial: null,
-      stepImage: sewingArt(this.data.modelId, step),
-      title: this.data.t.titles[step], description: this.data.t.descriptions[step],
-      nextText: this.data.t.next[step]
-    })
-    try { wx.setStorageSync(this.progressKey, { step, updatedAt: this.data.record.updatedAt }) } catch (_) {}
-    wx.pageScrollTo({ scrollTop: 0, duration: 0 })
+  onReady() {
+    if (this.restoreScrollTop > 0) wx.pageScrollTo({ scrollTop: this.restoreScrollTop, duration: 0 })
   },
-  previous() {
-    if (this.data.step === 0) this.back()
-    else this.showStep(this.data.step - 1)
+  onPageScroll(event) { this.scrollTop = event.scrollTop },
+  onHide() {
+    if (!this.progressKey || !this.data.record) return
+    try { wx.setStorageSync(this.progressKey, { scrollTop: this.scrollTop || 0, updatedAt: this.data.record.updatedAt }) } catch (_) {}
   },
-  next() {
-    if (this.data.step < 4) { this.showStep(this.data.step + 1); return }
-    const t = this.data.t
-    wx.showModal({
-      title: t.finishTitle, content: t.finishText, showCancel: false, confirmText: t.confirm,
-      success: result => { if (result.confirm) { this.showStep(0); this.back() } }
-    })
+  showPreviousStepImage(event) { this.shiftStepImage(event, -1) },
+  showNextStepImage(event) { this.shiftStepImage(event, 1) },
+  shiftStepImage(event, direction) {
+    const stepIndex = Number(event.currentTarget.dataset.stepIndex)
+    if (!Number.isInteger(stepIndex) || !this.data.steps[stepIndex]) return
+    const steps = this.data.steps.slice()
+    const step = steps[stepIndex]
+    if (step.images.length < 2) return
+    const imageIndex = Math.max(0, Math.min(step.images.length - 1, step.imageIndex + direction))
+    if (imageIndex === step.imageIndex) return
+    steps[stepIndex] = { ...step, imageIndex, currentImage: step.images[imageIndex] }
+    this.setData({ steps })
   },
   openMaterial(event) {
     const material = this.data.materials[Number(event.currentTarget.dataset.index)]
@@ -175,7 +218,6 @@ Page({
     }).exec()
   },
   closeMaterial() { this.setData({ selectedMaterial: null }) },
-  previewImage() { wx.previewImage({ current: this.data.stepImage, urls: [this.data.stepImage] }) },
   back() {
     const previous = getCurrentPages().slice(-2)[0]
     if (previous?.route === 'pages/design-detail/index') wx.navigateBack()

@@ -1,34 +1,36 @@
 page{background-color:#fffbf2;color:#50372b;font-family:'Noto Sans SC','Microsoft YaHei',sans-serif}
-.sewing-page{min-height:100vh;padding:0 38.46rpx calc(210rpx + env(safe-area-inset-bottom));background:transparent}
+.sewing-page{min-height:100vh;padding:0 38.46rpx calc(60rpx + env(safe-area-inset-bottom));background:transparent}
 .sewing-header{display:flex;align-items:center;height:92rpx;border-bottom:2rpx solid #ede2d3}
 .back-button{font-size:58rpx;font-weight:400;padding:0;background:transparent;margin:0 36rpx 0 0;line-height:1;width:36rpx}
 .header-title{font-size:32.7rpx;font-weight:700;flex:1}
 .brand{font-size:28.8rpx;font-weight:700;padding-right:12rpx}.brand-icon{font-size:31rpx}
-.guide-intro{padding:27rpx 4rpx 0}
+.guide-intro{padding:27rpx 4rpx 20rpx}
 .eyebrow{font-size:17.3rpx;color:#967e6b;font-weight:500}
 .guide-heading{font-size:40.4rpx;font-weight:700;line-height:1.4;margin-top:12rpx}
 .guide-subtitle{font-size:21.15rpx;color:#967e6b;line-height:1.5;margin-top:9rpx}
-.progress-row{position:relative;margin-top:28rpx;height:23rpx;display:flex;align-items:center}
-.progress-track{width:100%;height:9.6rpx;border-radius:6rpx;background:#efe5d8;overflow:hidden}
-.progress-fill{height:100%;background:#b98b69;border-radius:6rpx}
-.progress-count{position:absolute;right:0;top:-18rpx;background:#f6e0b2;border-radius:25rpx;font-size:21.15rpx;width:115rpx;line-height:50rpx;text-align:center}
-.stage-nav{display:flex;justify-content:center;gap:10rpx;font-size:19.23rpx;color:#967e6b;margin-top:8rpx;margin-bottom:22rpx}
-.step-card{background:#fffdf8;border:2rpx solid #eadcc8;border-radius:34.6rpx;padding:25rpx;margin-top:24rpx}
+.step-list{display:flex;flex-direction:column;gap:22rpx}
+.step-card{background:#fffdf8;border:2rpx solid #eadcc8;border-radius:34.6rpx;padding:29rpx}
 .step-tag{display:inline-block;font-size:21.15rpx;line-height:44rpx;padding:0 23rpx;background:#f6e0b2;border-radius:25rpx;font-weight:500}
 .step-title{font-size:30.77rpx;line-height:1.4;font-weight:700;margin-top:18rpx}
 .step-description{font-size:21.15rpx;line-height:1.5;color:#967e6b;margin-top:9rpx;min-height:26rpx}
-.step-image-box{height:350rpx;width:100%;border-radius:27rpx;overflow:hidden;margin-top:19rpx;background:#ddd}
-.step-image{width:100%;height:100%;display:block;mix-blend-mode:darken}
+.step-image-box{position:relative;height:500rpx;width:100%;border-radius:27rpx;overflow:hidden;margin-top:19rpx;background:#f3ecdf}
+.step-image{width:100%;height:100%;display:block}
 .pattern-image{width:89.57%;margin:auto}
-.fabric-card{display:flex;gap:27rpx;background:#fffdf8;border:2rpx solid #eadcc8;border-radius:34.6rpx;padding:34rpx 25rpx;margin-top:36rpx;min-height:252rpx}
-.fabric-image{width:196rpx;height:184.6rpx;border-radius:27rpx;flex-shrink:0}
+.image-arrow{position:absolute;top:50%;z-index:2;width:48rpx;height:48rpx;min-width:0;margin:0;padding:0;transform:translateY(-50%);border:0;border-radius:0;background:transparent}
+.image-arrow::after{border:0}
+.image-arrow-left{left:12rpx}
+.image-arrow-right{right:12rpx}
+.image-counter{position:absolute;right:18rpx;bottom:16rpx;padding:5rpx 14rpx;border-radius:20rpx;background:rgba(80,55,43,.62);color:#fff;font-size:19rpx;line-height:1.4}
+.step-tip{box-sizing:border-box;width:100%;padding:20rpx 23rpx;margin-top:19rpx;border-radius:20rpx;background:#f8f0e5;color:#967e6b;font-size:21.15rpx;line-height:1.55}
+.step-tip text{margin-right:12rpx;color:#50372b;font-weight:700}
+.fabric-card{background:#fffdf8;border:2rpx solid #eadcc8;border-radius:24rpx;padding:20rpx;margin-top:22rpx}
+.fabric-preview-row{display:flex;align-items:center;gap:22rpx;margin-top:14rpx}
+.fabric-image{width:260rpx;height:240rpx;border-radius:20rpx;flex-shrink:0}
 .fabric-info{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.fabric-name{font-size:30.77rpx;font-weight:700;line-height:1.4;margin-top:5rpx}
-.fabric-size{font-size:21.15rpx;color:#967e6b;margin-top:9rpx}
+.fabric-name{font-size:24rpx;font-weight:700;line-height:1.4}
+.fabric-size{font-size:21.15rpx;color:#967e6b}
+.fabric-parts{font-size:19rpx;line-height:1.4;color:#967e6b;margin-top:8rpx}
 .view-fabric{align-self:flex-end;margin:auto 7rpx -3rpx 0;background:#dae9ed;border-radius:25rpx;width:127rpx;line-height:44rpx;padding:0;font-size:21.15rpx}
-.step-footer{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;gap:23rpx;padding:35rpx 38.46rpx calc(36rpx + env(safe-area-inset-bottom));background:#fffbf3;border-top:2rpx solid #eadcc8}
-.step-footer button{margin:0;min-width:0;line-height:1.4;min-height:92rpx;border-radius:30.77rpx;font-weight:500;display:flex;align-items:center;justify-content:center;white-space:normal}
-.previous{flex:150;background:#f6e0b2;font-size:27rpx;padding:20rpx 10rpx}.next{flex:188;background:#50372b;color:#fffdf8;font-size:25rpx;padding:20rpx 12rpx}
 .material-mask{position:fixed;left:0;right:0;top:0;bottom:0;z-index:30;background:rgba(77,52,41,.39);display:flex;align-items:center;padding:38.46rpx}
 .material-dialog{box-sizing:border-box;width:100%;max-height:calc(100vh - 76.92rpx);padding:29rpx;border:2rpx solid #eadcc8;border-radius:34.6rpx;background:#fffdf8;overflow-y:auto}
 .modal-heading{display:flex;align-items:center;justify-content:space-between;font-size:30.77rpx;font-weight:700;margin:9rpx 0 27rpx}
