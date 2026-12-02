@@ -47,7 +47,7 @@ Object.assign(i18n.messages.en, {
   sample: 'Use a Sample', cancelSheet: 'Cancel', error: 'Something went wrong. Please try again.'
 });
 Page({
-  data: { language: 'en', t: i18n.messages.en, sheet: false, photoBusy: false },
+  data: { language: 'en', t: i18n.messages.en, sheet: false, guideVisible: false, photoBusy: false },
   onLoad() {
     const language = i18n.getLanguage()
     this.setData({ language, t: i18n.messages[language] })
@@ -62,8 +62,13 @@ Page({
   guide(){const model=getModel(activeModelId());let d={},f=[];try{d=wx.getStorageSync(draftKey(model.id))||{};f=wx.getStorageSync('rebear-fabrics')||[]}catch(e){};if(isComplete(d,f,model.id))wx.navigateTo({url:'/pages/guide/guide?model='+model.id});else wx.showToast({title:this.data.language==='en'?'Confirm all model parts first.':'请先完成并确认模型的全部部位。',icon:'none'})},
   startMaking() {
     if(this.data.photoBusy)return;
+    let fabrics=[];
+    try{const stored=wx.getStorageSync('rebear-fabrics');fabrics=Array.isArray(stored)?stored:[]}catch(_){}
+    if(!fabrics.length){this.setData({sheet:false,guideVisible:true});return}
     this.setData({sheet:true});
   },
+  onUploadGuideComplete() { this.setData({ guideVisible:false, sheet:true }) },
+  onUploadGuideSkip() { this.setData({ guideVisible:false }) },
   closeSheet() { this.setData({ sheet: false }) },
   stop() {},
   sample() {

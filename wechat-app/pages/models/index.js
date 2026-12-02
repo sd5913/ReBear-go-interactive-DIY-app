@@ -2,8 +2,8 @@ const { getLanguage } = require('../../utils/i18n')
 const { models, getModel, activeModelId } = require('../../utils/model-catalog')
 
 const copy = {
-  zh: { title: '拼布设计', prompt: '选择你想缝纫的玩偶吧！', pieces: '个裁片', difficulty: '难度', start: '选模型，开始设计', selected: '已选择', missing: '请先回布料库选择布料', error: '暂时无法打开，请重试' },
-  en: { title: 'Patchwork Design', prompt: 'Choose a doll you’d like to sew!', pieces: ' pieces', difficulty: 'Difficulty ', start: 'Design with This Model', selected: 'Selected', missing: 'Choose a fabric in your library first', error: 'Could not open the design. Try again.' }
+  zh: { title: '拼布设计', prompt: '选择你想缝纫的玩偶吧！', pieces: '个裁片', start: '选模型，开始设计', selected: '已选择', missing: '请先回布料库选择布料', error: '暂时无法打开，请重试' },
+  en: { title: 'Patchwork Design', prompt: 'Choose a doll you’d like to sew!', pieces: ' pieces', start: 'Design with This Model', selected: 'Selected', missing: 'Choose a fabric in your library first', error: 'Could not open the design. Try again.' }
 }
 
 Page({
@@ -12,7 +12,7 @@ Page({
     const language = getLanguage()
     this.setData({ language, t: copy[language], selectedId: activeModelId(), models: models.map(model => ({
       id: model.id, name: model.names[language], thumbnail: model.thumbnail,
-      count: model.faces.reduce((sum, ids) => sum + ids.length, 0), difficulty: model.difficulty
+      count: model.faces.reduce((sum, ids) => sum + ids.length, 0)
     })) })
     wx.setNavigationBarTitle({ title: copy[language].title })
     const channel = this.getOpenerEventChannel()
