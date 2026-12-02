@@ -11,3 +11,5 @@ https://github.com/orgs/sd5913/projects/20/views/1?pane=issue&itemId=287024813
 https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024815
 ## Nov. 19th records
 https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024816
+## Nov. 26th records
+https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024817
