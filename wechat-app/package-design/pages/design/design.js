@@ -153,6 +153,16 @@ Page({
       title: 'Design Your Cat', all: 'Confirm both cat parts first'
     } : { title: '设计你的小猫', all: '请先确认小猫的全部部位' });
 
+    if (model.id === 'rabbit-new') Object.assign(t, language === 'en' ? {
+      title: 'Design Your Lounging Cat', all: 'Confirm all lounging cat parts first'
+    } : { title: '设计你的趴趴猫', all: '请先确认趴趴猫的全部部位' });
+    if (model.id === 'open-arms-cat') Object.assign(t, language === 'en' ? {
+      title: 'Design Your Open Arms Cat', all: 'Confirm all cat parts first'
+    } : { title: '设计你的张手小猫', all: '请先确认张手小猫的全部部位' });
+    if (model.id === 'whale') Object.assign(t, language === 'en' ? {
+      title: 'Design Your Whale', all: 'Confirm all whale parts first'
+    } : { title: '设计你的小鲸鱼', all: '请先确认小鲸鱼的全部部位' });
+
     this.setData({
       language,
       modelId: model.id,

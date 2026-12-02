@@ -42,6 +42,18 @@
       {
         "type": "file",
         "value": "assets/cat-material/cat-uv.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/whale-material/whale-uv.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/rabbit-new-material/rabbit-uv.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/open-arms-cat-material/open-arms-cat-uv.png"
       }
     ],
     "include": []

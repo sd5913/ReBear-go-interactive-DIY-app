@@ -22,6 +22,7 @@ function findDesign(id) {
 }
 
 function isComplete(design, fabrics, modelId = 'bear') {
+  if (modelId === 'whale') design = migrateModelDesign(design, modelId) || {}
   const { faces } = getModel(modelId)
   const available = new Set(fabrics.map(fabric => fabric.id))
   const validation = validatePlacements(design, fabrics, null, modelId)
@@ -76,6 +77,7 @@ function deleteDesigns(ids) {
 }
 
 function designView(design, fabrics, partNames, fabricLabel, modelId = 'bear') {
+  if (modelId === 'whale') design = migrateModelDesign(design, modelId) || {}
   const model = getModel(modelId)
   const { faces } = model
   const rows = faces.map((ids, part) => {

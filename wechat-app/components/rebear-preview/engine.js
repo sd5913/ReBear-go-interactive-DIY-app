@@ -556,8 +556,9 @@ function createBear(gl, buffer, options = {}) {
   const cushion = options.modelId === 'cushion';
   const rabbit = options.modelId === 'rabbit';
   const cat = options.modelId === 'cat';
+  const whale = options.modelId === 'whale';
   const transparentBackground = Boolean(options.transparentBackground);
-  const parts = cushion ? readCushion(buffer) : rabbit ? readRabbit(buffer) : cat ? readCat(buffer) : readBear(buffer);
+  const parts = options.modelId === 'open-arms-cat' ? require('./open-arms-cat-reader').readOpenArmsCat(buffer) : options.modelId === 'rabbit-new' ? require('./rabbit-new-reader').readNewRabbit(buffer) : whale ? require('./whale-reader').readWhale(buffer) : cushion ? readCushion(buffer) : rabbit ? readRabbit(buffer) : cat ? readCat(buffer) : readBear(buffer);
   // Center the actual mesh, then fit all eight box corners to the current orbit.
   const minimum=[Infinity,Infinity,Infinity],maximum=[-Infinity,-Infinity,-Infinity];
   parts.forEach(part=>part.pos.forEach((value,i)=>{
@@ -636,8 +637,8 @@ function createBear(gl, buffer, options = {}) {
   let selected = cushion ? 'cushion_top' : rabbit ? 'rabbit_head_front' : cat ? 'cat_head_front' : 'head_front';
   let selectedGroup = null;
   let selectionConfirmed = false;
-  let yaw = 0;
-  let pitch = cushion ? .65 : 0;
+  let yaw = whale ? -.65 : 0;
+  let pitch = cushion ? .65 : whale ? .2 : 0;
   let preview = null;
 
   for (const p of parts) {
@@ -795,7 +796,8 @@ function createBear(gl, buffer, options = {}) {
   function scale() {
     const width=gl.drawingBufferWidth,height=gl.drawingBufferHeight;
     const [cy,sy,cp,sp]=orbit();
-    const fitMargin = options.fillFrame ? 0.96 : 0.86;
+    const previewScale = options.modelId === 'rabbit-new' ? .85 : 1;
+    const fitMargin = (options.fillFrame ? 0.96 : 0.86) * previewScale;
     let extentX=1e-4,extentY=1e-4;
     for(const [x,y,z] of corners){
       extentX=Math.max(extentX,Math.abs(cy*x-sy*z));

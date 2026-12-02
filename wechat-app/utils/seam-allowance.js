@@ -8,6 +8,9 @@ const masks = require('./pattern-masks')
 const rabbitMasks = require('./rabbit-pattern-masks')
 const catMasks = require('./cat-pattern-masks')
 const cushionMasks = require('./cushion-pattern-masks')
+const whaleMasks = require('./whale-pattern-masks')
+const newRabbitMasks = require('./rabbit-new-pattern-masks')
+const openCatMasks = require('./open-arms-cat-pattern-masks')
 const contours = new Map()
 const offsets = new Map()
 
@@ -22,7 +25,7 @@ function clip(subject, operation, other = []) {
 
 function maskContours(name) {
   if (!contours.has(name)) {
-    const source = masks[name] || rabbitMasks[name] || catMasks[name] || cushionMasks[name]
+    const source = masks[name] || rabbitMasks[name] || catMasks[name] || cushionMasks[name] || whaleMasks[name] || newRabbitMasks[name] || openCatMasks[name]
     if (!source) throw new Error('Unknown pattern mask: ' + name)
     const strips = source.map(strip => strip.map(([x, y]) => ({
       X: Math.round((x - .5) * MASK_UNITS),

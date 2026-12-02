@@ -109,7 +109,450 @@ const models = [
       [[116, 134], [116, 134]],
       [[120, 257], [120, 257]]
     ]
-  }
+  },
+  {
+  "id": "whale",
+  "names": {
+    "zh": "小鲸鱼",
+    "en": "Whale"
+  },
+  "asset": "/assets/whale-material/whale.glb",
+  "thumbnail": "/assets/whale-material/whale-png.png",
+  "uvAtlas": "/assets/whale-material/whale-uv.png",
+  "uvAtlasSize": [
+    1024,
+    1024
+  ],
+  "difficulty": 3,
+  "faces": [
+    [
+      "whale_body_left",
+      "whale_body_right"
+    ],
+    [
+      "whale_belly"
+    ],
+    [
+      "whale_tail_bottom",
+      "whale_tail_top"
+    ],
+    [
+      "whale_fin_left",
+      "whale_fin_right"
+    ]
+  ],
+  "parts": {
+    "zh": [
+      "背身",
+      "腹部",
+      "尾鳍",
+      "胸鳍"
+    ],
+    "en": [
+      "Back",
+      "Belly",
+      "Tail",
+      "Flippers"
+    ]
+  },
+  "pieceNames": {
+    "zh": [
+      [
+        "左背身",
+        "右背身"
+      ],
+      [
+        "腹部"
+      ],
+      [
+        "尾鳍下片",
+        "尾鳍上片"
+      ],
+      [
+        "左胸鳍",
+        "右胸鳍"
+      ]
+    ],
+    "en": [
+      [
+        "Body Left",
+        "Body Right"
+      ],
+      [
+        "Belly"
+      ],
+      [
+        "Tail Bottom",
+        "Tail Top"
+      ],
+      [
+        "Left flipper",
+        "Right flipper"
+      ]
+    ]
+  },
+  "pieceMasks": [
+    [
+      "/package-design/assets/whale-material/body_left-01.png",
+      "/package-design/assets/whale-material/body_right-01.png"
+    ],
+    [
+      "/package-design/assets/whale-material/belly-01.png"
+    ],
+    [
+      "/package-design/assets/whale-material/tail_bottom-01.png",
+      "/package-design/assets/whale-material/tail_top-01.png"
+    ],
+    [
+      "/package-design/assets/whale-material/fin-left.png",
+      "/package-design/assets/whale-material/fin-right.png"
+    ]
+  ],
+  "pieceSizes": [
+    [
+      [
+        144.19,
+        217.59
+      ],
+      [
+        150.64,
+        221.8
+      ]
+    ],
+    [
+      [
+        130.59,
+        200.0
+      ]
+    ],
+    [
+      [
+        136.14,
+        73.18
+      ],
+      [
+        147.29,
+        80.56
+      ]
+    ],
+    [
+      [
+        106.92,
+        71.98
+      ],
+      [
+        112.98,
+        74.32
+      ]
+    ]
+  ]
+},
+  {
+  "id": "rabbit-new",
+  "names": {
+    "zh": "趴趴猫",
+    "en": "Lounging Cat"
+  },
+  "asset": "/assets/rabbit-new-material/rabbit.glb",
+  "thumbnail": "/assets/rabbit-new-material/rabbit-png.png",
+  "uvAtlas": "/assets/rabbit-new-material/rabbit-uv.png",
+  "uvAtlasSize": [
+    1024,
+    1024
+  ],
+  "difficulty": 3,
+  "faces": [
+    [
+      "rabbit_new_head_01",
+      "rabbit_new_head_02"
+    ],
+    [
+      "rabbit_new_body_back",
+      "rabbit_new_body_front"
+    ],
+    [
+      "rabbit_new_ear_left_01",
+      "rabbit_new_ear_left_02",
+      "rabbit_new_ear_right_01",
+      "rabbit_new_ear_right_02"
+    ],
+    [
+      "rabbit_new_arm_back",
+      "rabbit_new_arm_front"
+    ],
+    [
+      "rabbit_new_leg_back",
+      "rabbit_new_leg_front"
+    ]
+  ],
+  "parts": {
+    "zh": [
+      "头部",
+      "躯干",
+      "耳朵",
+      "上肢",
+      "下肢"
+    ],
+    "en": [
+      "Head",
+      "Body",
+      "Ears",
+      "Arms",
+      "Legs"
+    ]
+  },
+  "pieceNames": {
+    "zh": [
+      [
+        "头部 A",
+        "头部 B"
+      ],
+      [
+        "躯干背片",
+        "躯干正片"
+      ],
+      [
+        "左耳 A",
+        "左耳 B",
+        "右耳 A",
+        "右耳 B"
+      ],
+      [
+        "上肢背片",
+        "上肢正片"
+      ],
+      [
+        "下肢背片",
+        "下肢正片"
+      ]
+    ],
+    "en": [
+      [
+        "Head 01",
+        "Head 02"
+      ],
+      [
+        "Body Back",
+        "Body Front"
+      ],
+      [
+        "Ear Left 01",
+        "Ear Left 02",
+        "Ear Right 01",
+        "Ear Right 02"
+      ],
+      [
+        "Arm Back",
+        "Arm Front"
+      ],
+      [
+        "Leg Back",
+        "Leg Front"
+      ]
+    ]
+  },
+  "pieceMasks": [
+    [
+      "/package-design/assets/rabbit-new-material/head-01.png",
+      "/package-design/assets/rabbit-new-material/head-02.png"
+    ],
+    [
+      "/package-design/assets/rabbit-new-material/body_back-01.png",
+      "/package-design/assets/rabbit-new-material/body_front-01.png"
+    ],
+    [
+      "/package-design/assets/rabbit-new-material/ear_left-01.png",
+      "/package-design/assets/rabbit-new-material/ear_left-02.png",
+      "/package-design/assets/rabbit-new-material/ear_right-01.png",
+      "/package-design/assets/rabbit-new-material/ear_right-02.png"
+    ],
+    [
+      "/package-design/assets/rabbit-new-material/arm_back-01.png",
+      "/package-design/assets/rabbit-new-material/arm_front-01.png"
+    ],
+    [
+      "/package-design/assets/rabbit-new-material/leg_back-01.png",
+      "/package-design/assets/rabbit-new-material/leg_front-01.png"
+    ]
+  ],
+  "pieceSizes": [
+    [
+      [
+        238.53,
+        200.0
+      ],
+      [
+        212.32,
+        190.8
+      ]
+    ],
+    [
+      [
+        98.91,
+        136.25
+      ],
+      [
+        99.92,
+        135.03
+      ]
+    ],
+    [
+      [
+        96.74,
+        142.96
+      ],
+      [
+        103.52,
+        119.68
+      ],
+      [
+        94.74,
+        135.97
+      ],
+      [
+        97.9,
+        123.8
+      ]
+    ],
+    [
+      [
+        101.62,
+        92.89
+      ],
+      [
+        100.65,
+        90.81
+      ]
+    ],
+    [
+      [
+        92.05,
+        111.24
+      ],
+      [
+        88.95,
+        111.36
+      ]
+    ]
+  ]
+},
+  {
+  "id": "open-arms-cat",
+  "names": {
+    "zh": "张手小猫",
+    "en": "Open Arms Cat"
+  },
+  "asset": "/assets/open-arms-cat-material/open-arms-cat.glb",
+  "thumbnail": "/assets/open-arms-cat-material/open-arms-cat-png.png",
+  "uvAtlas": "/assets/open-arms-cat-material/open-arms-cat-uv.png",
+  "uvAtlasSize": [
+    1024,
+    1024
+  ],
+  "difficulty": 3,
+  "faces": [
+    [
+      "open_cat_body_back",
+      "open_cat_body_front"
+    ],
+    [
+      "open_cat_tail_01",
+      "open_cat_tail_02"
+    ],
+    [
+      "open_cat_eye_left",
+      "open_cat_eye_right"
+    ]
+  ],
+  "parts": {
+    "zh": [
+      "身体",
+      "尾巴",
+      "眼片"
+    ],
+    "en": [
+      "Body",
+      "Tail",
+      "Eye Patches"
+    ]
+  },
+  "pieceNames": {
+    "zh": [
+      [
+        "身体背片",
+        "身体正片"
+      ],
+      [
+        "尾巴 A",
+        "尾巴 B"
+      ],
+      [
+        "左眼片",
+        "右眼片"
+      ]
+    ],
+    "en": [
+      [
+        "Body Back",
+        "Body Front"
+      ],
+      [
+        "Tail 01",
+        "Tail 02"
+      ],
+      [
+        "Eye Left",
+        "Eye Right"
+      ]
+    ]
+  },
+  "pieceMasks": [
+    [
+      "/package-design/assets/open-arms-cat-material/body_back-01.png",
+      "/package-design/assets/open-arms-cat-material/body_front-01.png"
+    ],
+    [
+      "/package-design/assets/open-arms-cat-material/tail-01.png",
+      "/package-design/assets/open-arms-cat-material/tail-02.png"
+    ],
+    [
+      "/package-design/assets/open-arms-cat-material/eye_left-01.png",
+      "/package-design/assets/open-arms-cat-material/eye_right-01.png"
+    ]
+  ],
+  "pieceSizes": [
+    [
+      [
+        178.07,
+        197.14
+      ],
+      [
+        181.97,
+        200.0
+      ]
+    ],
+    [
+      [
+        55.6,
+        109.32
+      ],
+      [
+        60.12,
+        111.52
+      ]
+    ],
+    [
+      [
+        44.32,
+        43.68
+      ],
+      [
+        42.79,
+        42.2
+      ]
+    ]
+  ]
+}
 ]
 
 function getModel(id) {
@@ -127,7 +570,17 @@ function activeModelId() {
 }
 
 function migrateModelDesign(design, modelId) {
-  return getModel(modelId).id === 'bear' ? migrateDesign(design) : design
+  const id = getModel(modelId).id
+  if (id === 'bear') return migrateDesign(design)
+  if (id !== 'whale' || !design || design.__whaleLayoutVersion === 2) return design
+  const next = { ...design, __whaleLayoutVersion: 2 }
+  const fins = design[3]
+  if (fins && Array.isArray(fins.pieces) && fins.pieces.length) {
+    const left = fins.pieces.find(p => p.index === 0) || fins.pieces.find(p => p.index === 1)
+    const right = fins.pieces.find(p => p.index === 2) || fins.pieces.find(p => p.index === 3)
+    next[3] = { ...fins, confirmed: false, pieces: [left, right].flatMap((p, index) => p ? [{ ...p, index, label: String.fromCharCode(65 + index) }] : []) }
+  }
+  return next
 }
 
 // Resolve model-specific piece dimensions and masks while keeping one editor UI.

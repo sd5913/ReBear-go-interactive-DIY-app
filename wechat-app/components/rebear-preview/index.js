@@ -130,6 +130,17 @@ Component({
         viewHint:'Drag the cat to view it from different angles.',
         hint:'Drag the cat to rotate it, or drag a fabric onto it.'
       }:{viewHint:'拖动小猫查看各个角度。',hint:'拖动小猫旋转，也可以把下方布料拖到小猫身上。'});
+      if(this.data.modelId==='rabbit-new')Object.assign(t,this.data.language==='en'?{
+        viewHint:'Drag the lounging cat to view it from different angles.',
+        hint:'Drag the lounging cat to rotate it, or drag a fabric onto it.'
+      }:{viewHint:'拖动趴趴猫查看各个角度。',hint:'拖动趴趴猫旋转，也可以把下方布料拖到趴趴猫身上。'});
+      if(this.data.modelId==='open-arms-cat')Object.assign(t,this.data.language==='en'?{
+        viewHint:'Drag the cat to view it from different angles.',hint:'Drag the cat to rotate it, or drag a fabric onto it.'
+      }:{viewHint:'拖动张手小猫查看各个角度。',hint:'拖动张手小猫旋转，也可以把下方布料拖到小猫身上。'});
+      if(this.data.modelId==='whale')Object.assign(t,this.data.language==='en'?{
+        viewHint:'Drag the whale to view it from different angles.',
+        hint:'Drag the whale to rotate it, or drag a fabric onto it.'
+      }:{viewHint:'拖动小鲸鱼查看各个角度。',hint:'拖动小鲸鱼旋转，也可以把下方布料拖到小鲸鱼身上。'});
       this.setData({t});
     },
     loadModel(){

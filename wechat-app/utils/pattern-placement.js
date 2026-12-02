@@ -33,6 +33,7 @@ function texturePlacement(piece, layout) {
 }
 
 function shapeFor(part, modelId, slot) {
+  if (modelId === 'whale' || modelId === 'rabbit-new' || modelId === 'open-arms-cat') return getModel(modelId).faces[part]?.[slot] || 'circle'
   if (modelId === 'cat') return [
     ['cat_head_front', 'cat_head_back'],
     ['cat_body_front', 'cat_body_back']
