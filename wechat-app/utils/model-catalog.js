@@ -256,21 +256,24 @@ const models = [
     uvAtlasSize: [1024, 1024],
     faces: [
       ['cat3_body_back', 'cat3_body_front'],
-      ['cat3_tail']
+      ['cat3_tail'],
+      ['cat3_eye_left', 'cat3_eye_right']
     ],
     pieceMasks: [
       ['/package-design/assets/cat3/cat3_body_back.png', '/package-design/assets/cat3/cat3_body_front.png'],
-      ['/package-design/assets/cat3/cat3_tail.png']
+      ['/package-design/assets/cat3/cat3_tail.png'],
+      ['/package-design/assets/cat3/cat3_eye_left.png', '/package-design/assets/cat3/cat3_eye_right.png']
     ],
-    parts: { zh: ['身体', '尾巴'], en: ['Body', 'Tail'] },
+    parts: { zh: ['身体', '尾巴', '眼睛'], en: ['Body', 'Tail', 'Eyes'] },
     pieceNames: {
-      zh: [['背面', '正面'], ['尾巴']],
-      en: [['Back', 'Front'], ['Tail']]
+      zh: [['背面', '正面'], ['尾巴'], ['左眼', '右眼']],
+      en: [['Back', 'Front'], ['Tail'], ['Left eye', 'Right eye']]
     },
     // Sizes follow the imported UV island bounds at a 1:2 display scale.
     pieceSizes: [
       [[235, 263], [241, 267]],
-      [[119, 136]]
+      [[119, 136]],
+      [[36, 35], [34, 33]]
     ]
   }
 ]

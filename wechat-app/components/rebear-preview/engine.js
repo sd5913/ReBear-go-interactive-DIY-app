@@ -839,8 +839,8 @@ function readCat3(arrayBuffer) {
     'open-cat-body-back': { id: 'cat3_body_back', group: 0, label: '身体', side: 'back', base: [.68, .67, .64] },
     'open-cat-body-front': { id: 'cat3_body_front', group: 0, label: '身体', side: 'front', base: [.68, .67, .64] },
     'open-cat-tail': { id: 'cat3_tail', group: 1, label: '尾巴', base: [.68, .67, .64] },
-    'open-cat-eye-left': { id: 'cat3_eye_left', group: 0, label: '眼睛', base: [.005, .005, .005], fixed: true, pickTarget: 'cat3_body_front' },
-    'open-cat-eye-right': { id: 'cat3_eye_right', group: 0, label: '眼睛', base: [.005, .005, .005], fixed: true, pickTarget: 'cat3_body_front' }
+    'open-cat-eye-left': { id: 'cat3_eye_left', group: 2, label: '眼睛', side: 'left', base: [.68, .67, .64] },
+    'open-cat-eye-right': { id: 'cat3_eye_right', group: 2, label: '眼睛', side: 'right', base: [.68, .67, .64] }
   }, 'cat3');
 }
 
