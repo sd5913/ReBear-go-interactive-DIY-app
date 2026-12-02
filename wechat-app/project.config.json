@@ -41,7 +41,27 @@
       },
       {
         "type": "file",
+        "value": "assets/rabbit2/rabbit2.glb"
+      },
+      {
+        "type": "file",
+        "value": "assets/rabbit2/rabbit2-uv.png"
+      },
+      {
+        "type": "file",
         "value": "assets/cat-material/cat-uv.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/cat2/趴趴猫_UV.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/whale/小鲸鱼_UV.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/cat3/张手小猫_UV.png"
       }
     ],
     "include": []

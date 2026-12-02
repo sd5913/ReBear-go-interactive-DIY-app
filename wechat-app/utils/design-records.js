@@ -51,8 +51,10 @@ function saveDesign(name, design, fabrics, id, modelId = 'bear', thumbnail = '')
     createdAt: previous ? previous.createdAt : now,
     updatedAt: now,
     design: normalized,
-    thumbnailVersion: thumbnail ? 2 : 0,
-    thumbnail: thumbnail || previous?.thumbnail || model.thumbnail || '',
+    // Version 3 thumbnails are rendered from this design's model and fabric assignments.
+    // Leave the field empty when capture fails so the designs page can regenerate it.
+    thumbnailVersion: thumbnail ? 3 : 0,
+    thumbnail: thumbnail || '',
     // Each saved scheme owns its fabric references, dimensions and measured placement.
     fabrics: clone(normalizeFabrics(fabrics.filter(fabric => used.has(fabric.id))))
   }
@@ -66,7 +68,7 @@ function saveDesign(name, design, fabrics, id, modelId = 'bear', thumbnail = '')
 function updateThumbnail(id, thumbnail, updatedAt) {
   const records=listDesigns(),record=records.find(item=>item.id===id);
   if(!record||record.updatedAt!==updatedAt)return false;
-  wx.setStorageSync(STORAGE_KEY,records.map(item=>item.id===id?{...item,thumbnail,thumbnailVersion:2}:item));
+  wx.setStorageSync(STORAGE_KEY,records.map(item=>item.id===id?{...item,thumbnail,thumbnailVersion:3}:item));
   return true;
 }
 

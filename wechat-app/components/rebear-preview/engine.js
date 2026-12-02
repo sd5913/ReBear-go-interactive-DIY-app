@@ -312,6 +312,163 @@ function readRabbit(arrayBuffer) {
   return parts;
 }
 
+// rabbit2 has named front/back meshes and two UV panels for each limb.
+// The isolated triangles in body-front are UV details on the same pattern
+// piece, so they share the bounds of its largest body island.
+function readRabbit2(arrayBuffer) {
+  const header = new DataView(arrayBuffer);
+  if (header.getUint32(0, true) !== 0x46546c67 || header.getUint32(4, true) !== 2) {
+    throw new Error('Invalid rabbit2 GLB');
+  }
+  const jsonLength = header.getUint32(12, true);
+  const encoded = new Uint8Array(arrayBuffer, 20, jsonLength);
+  const doc = JSON.parse(decodeURIComponent(Array.from(encoded, b => '%' + b.toString(16).padStart(2, '0')).join('')));
+  const binOffset = 28 + jsonLength;
+
+  function attribute(index) {
+    const accessor = doc.accessors[index];
+    const view = doc.bufferViews[accessor.bufferView];
+    const width = { SCALAR: 1, VEC2: 2, VEC3: 3 }[accessor.type];
+    const bytes = { 5121: 1, 5123: 2, 5125: 4, 5126: 4 }[accessor.componentType];
+    const read = { 5121: 'getUint8', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' }[accessor.componentType];
+    if (!width || !bytes || !read) throw new Error('Unsupported rabbit2 attribute');
+    const offset = binOffset + (view.byteOffset || 0) + (accessor.byteOffset || 0);
+    const stride = view.byteStride || width * bytes;
+    const values = new Float32Array(accessor.count * width);
+    for (let i = 0; i < accessor.count; i++) {
+      for (let axis = 0; axis < width; axis++) values[i * width + axis] = header[read](offset + i * stride + axis * bytes, true);
+    }
+    return values;
+  }
+
+  const definitions = {
+    'head-front': { ids: ['rabbit2_head_front'], group: 0, label: '头部', side: 'front' },
+    'head-back': { ids: ['rabbit2_head_back'], group: 0, label: '头部', side: 'back' },
+    'body-front': { ids: ['rabbit2_body_front'], group: 1, label: '身体', side: 'front', mainIslandBounds: true },
+    'body-back': { ids: ['rabbit2_body_back'], group: 1, label: '身体', side: 'back' },
+    'ears- left': { ids: ['rabbit2_left_ear_front', 'rabbit2_left_ear_back'], group: 2, label: '耳朵' },
+    'ears- right': { ids: ['rabbit2_right_ear_front', 'rabbit2_right_ear_back'], group: 2, label: '耳朵' },
+    'arms-left': { ids: ['rabbit2_left_arm_front', 'rabbit2_left_arm_back'], group: 3, label: '手臂' },
+    'arms-right': { ids: ['rabbit2_right_arm_front', 'rabbit2_right_arm_back'], group: 3, label: '手臂' },
+    'legs-left': { ids: ['rabbit2_left_leg_front', 'rabbit2_left_leg_back'], group: 4, label: '腿部' },
+    'legs-right': { ids: ['rabbit2_right_leg_front', 'rabbit2_right_leg_back'], group: 4, label: '腿部' },
+    decoration: { ids: ['rabbit2_decoration'], group: 5, label: '装饰', side: 'front' }
+  };
+  const parts = [];
+
+  function transform(node, x, y, z, normal = false) {
+    const scale = node.scale || [1, 1, 1], q = node.rotation || [0, 0, 0, 1];
+    x *= scale[0]; y *= scale[1]; z *= scale[2];
+    const [qx, qy, qz, qw] = q;
+    const ix = qw * x + qy * z - qz * y;
+    const iy = qw * y + qz * x - qx * z;
+    const iz = qw * z + qx * y - qy * x;
+    const iw = -qx * x - qy * y - qz * z;
+    const rotated = [
+      ix * qw + iw * -qx + iy * -qz - iz * -qy,
+      iy * qw + iw * -qy + iz * -qx - ix * -qz,
+      iz * qw + iw * -qz + ix * -qy - iy * -qx
+    ];
+    const translation = normal ? [0, 0, 0] : (node.translation || [0, 0, 0]);
+    return rotated.map((value, axis) => value + translation[axis]);
+  }
+
+  for (const node of doc.nodes || []) {
+    if (node.mesh === undefined) continue;
+    const eyeAnchor = node.name === 'eyes';
+    const definition = definitions[node.name];
+    if (!eyeAnchor && !definition) continue;
+    const primitive = doc.meshes[node.mesh].primitives[0];
+    if (primitive.mode !== undefined && primitive.mode !== 4) continue;
+    if (primitive.attributes.NORMAL === undefined || primitive.attributes.TEXCOORD_0 === undefined) continue;
+    const pos = attribute(primitive.attributes.POSITION);
+    const normal = attribute(primitive.attributes.NORMAL);
+    const uv = attribute(primitive.attributes.TEXCOORD_0);
+    const indices = primitive.indices === undefined
+      ? Array.from({ length: pos.length / 3 }, (_, i) => i)
+      : Array.from(attribute(primitive.indices));
+
+    if (eyeAnchor) {
+      parts.push({
+        id: 'rabbit2_eye_anchor', pickTarget: 'rabbit2_head_front', group: 0, label: '眼睛', side: 'front',
+        fixed: true, base: [0.005, 0.005, 0.005],
+        pos: new Float32Array(indices.flatMap(i => transform(node, pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]))),
+        normal: new Float32Array(indices.flatMap(i => transform(node, normal[i * 3], normal[i * 3 + 1], normal[i * 3 + 2], true))),
+        uv: new Float32Array(indices.flatMap(i => [uv[i * 2], uv[i * 2 + 1]]))
+      });
+      continue;
+    }
+
+    const parent = Array.from({ length: pos.length / 3 }, (_, i) => i);
+    function root(index) {
+      while (parent[index] !== index) { parent[index] = parent[parent[index]]; index = parent[index]; }
+      return index;
+    }
+    for (let i = 0; i < indices.length; i += 3) {
+      const first = root(indices[i]);
+      parent[root(indices[i + 1])] = first;
+      parent[root(indices[i + 2])] = first;
+    }
+    const components = new Map();
+    for (let i = 0; i < indices.length; i += 3) {
+      const key = root(indices[i]);
+      if (!components.has(key)) components.set(key, []);
+      components.get(key).push(...indices.slice(i, i + 3));
+    }
+    let panels = [...components.values()].map(panel => ({
+      indices: panel,
+      depth: panel.reduce((sum, index) => sum + pos[index * 3 + 2], 0) / panel.length
+    }));
+    if (definition.mainIslandBounds) {
+      const main = [...panels].sort((a, b) => b.indices.length - a.indices.length)[0];
+      panels = [{ indices, boundsIndices: main.indices }];
+    } else if (definition.ids.length === 2) {
+      panels.sort((a, b) => b.depth - a.depth);
+      if (panels.length !== definition.ids.length) throw new Error('Unexpected rabbit2 front/back UV panels: ' + node.name);
+    } else {
+      panels = [{ indices }];
+    }
+
+    panels.forEach((panel, panelIndex) => {
+      const boundsIndices = panel.boundsIndices || panel.indices;
+      const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+      boundsIndices.forEach(i => {
+        bounds[0] = Math.min(bounds[0], uv[i * 2]);
+        bounds[1] = Math.min(bounds[1], uv[i * 2 + 1]);
+        bounds[2] = Math.max(bounds[2], uv[i * 2]);
+        bounds[3] = Math.max(bounds[3], uv[i * 2 + 1]);
+      });
+      const width = bounds[2] - bounds[0] || 1;
+      const height = bounds[3] - bounds[1] || 1;
+      parts.push({
+        id: definition.ids[panelIndex], group: definition.group, label: definition.label,
+        side: definition.ids.length === 2 ? (panelIndex === 0 ? 'front' : 'back') : definition.side,
+        base: [0.88, 0.85, 0.78],
+        pos: new Float32Array(panel.indices.flatMap(i => transform(node, pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]))),
+        normal: new Float32Array(panel.indices.flatMap(i => transform(node, normal[i * 3], normal[i * 3 + 1], normal[i * 3 + 2], true))),
+        uv: new Float32Array(panel.indices.flatMap(i => [(uv[i * 2] - bounds[0]) / width, (uv[i * 2 + 1] - bounds[1]) / height]))
+      });
+    });
+  }
+
+  if (parts.filter(part => !part.fixed).length !== 17 || !parts.some(part => part.fixed)) {
+    throw new Error('Incomplete rabbit2 model');
+  }
+  const minimum = [Infinity, Infinity, Infinity], maximum = [-Infinity, -Infinity, -Infinity];
+  parts.forEach(part => part.pos.forEach((value, i) => {
+    const axis = i % 3;
+    minimum[axis] = Math.min(minimum[axis], value);
+    maximum[axis] = Math.max(maximum[axis], value);
+  }));
+  const center = minimum.map((value, axis) => (value + maximum[axis]) / 2);
+  const scale = 1.18 / Math.max(...maximum.map((value, axis) => value - minimum[axis]));
+  parts.forEach(part => part.pos.forEach((value, i) => {
+    const axis = i % 3;
+    part.pos[i] = (value - center[axis]) * scale + (axis === 1 ? .91 : 0);
+  }));
+  return parts;
+}
+
 // The cat GLB separates front and back UV panels for its head and body.
 function readCat(arrayBuffer) {
   const header = new DataView(arrayBuffer);
@@ -552,12 +709,151 @@ const fabrics = [
   }
 ];
 
+// Imported models are read from named, independently selectable GLB meshes.
+// Each mesh keeps its own packed UV islands inside one placement rectangle.
+function readPartitionedModel(arrayBuffer, definitions, modelName) {
+  const header = new DataView(arrayBuffer);
+  if (header.getUint32(0, true) !== 0x46546c67 || header.getUint32(4, true) !== 2) {
+    throw new Error('Invalid ' + modelName + ' GLB');
+  }
+  const jsonLength = header.getUint32(12, true);
+  const encoded = new Uint8Array(arrayBuffer, 20, jsonLength);
+  const doc = JSON.parse(decodeURIComponent(Array.from(encoded, b => '%' + b.toString(16).padStart(2, '0')).join('')));
+  const binOffset = 28 + jsonLength;
+
+  function attribute(index) {
+    const accessor = doc.accessors[index];
+    const view = doc.bufferViews[accessor.bufferView];
+    const width = { SCALAR: 1, VEC2: 2, VEC3: 3 }[accessor.type];
+    const bytes = { 5121: 1, 5123: 2, 5125: 4, 5126: 4 }[accessor.componentType];
+    const read = { 5121: 'getUint8', 5123: 'getUint16', 5125: 'getUint32', 5126: 'getFloat32' }[accessor.componentType];
+    if (!width || !bytes || !read) throw new Error('Unsupported ' + modelName + ' GLB attribute');
+    const offset = binOffset + (view.byteOffset || 0) + (accessor.byteOffset || 0);
+    const stride = view.byteStride || width * bytes;
+    const values = new Float32Array(accessor.count * width);
+    for (let i = 0; i < accessor.count; i++) {
+      for (let axis = 0; axis < width; axis++) values[i * width + axis] = header[read](offset + i * stride + axis * bytes, true);
+    }
+    return values;
+  }
+
+  function transform(node, x, y, z, normal = false) {
+    const scale = node.scale || [1, 1, 1], q = node.rotation || [0, 0, 0, 1];
+    x *= scale[0]; y *= scale[1]; z *= scale[2];
+    const [qx, qy, qz, qw] = q;
+    const ix = qw * x + qy * z - qz * y;
+    const iy = qw * y + qz * x - qx * z;
+    const iz = qw * z + qx * y - qy * x;
+    const iw = -qx * x - qy * y - qz * z;
+    const rotated = [
+      ix * qw + iw * -qx + iy * -qz - iz * -qy,
+      iy * qw + iw * -qy + iz * -qx - ix * -qz,
+      iz * qw + iw * -qz + ix * -qy - iy * -qx
+    ];
+    const translation = normal ? [0, 0, 0] : (node.translation || [0, 0, 0]);
+    return rotated.map((value, axis) => value + translation[axis]);
+  }
+
+  const parts = [];
+  for (const node of doc.nodes || []) {
+    const definition = definitions[node.name];
+    if (!definition || node.mesh === undefined) continue;
+    for (const primitive of doc.meshes[node.mesh].primitives) {
+      if (primitive.mode !== undefined && primitive.mode !== 4) continue;
+      if (primitive.attributes.NORMAL === undefined || primitive.attributes.TEXCOORD_0 === undefined) continue;
+      const pos = attribute(primitive.attributes.POSITION);
+      const normal = attribute(primitive.attributes.NORMAL);
+      const uv = attribute(primitive.attributes.TEXCOORD_0);
+      const indices = primitive.indices === undefined
+        ? Array.from({ length: pos.length / 3 }, (_, i) => i)
+        : Array.from(attribute(primitive.indices));
+      const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+      indices.forEach(index => {
+        bounds[0] = Math.min(bounds[0], uv[index * 2]);
+        bounds[1] = Math.min(bounds[1], uv[index * 2 + 1]);
+        bounds[2] = Math.max(bounds[2], uv[index * 2]);
+        bounds[3] = Math.max(bounds[3], uv[index * 2 + 1]);
+      });
+      const width = bounds[2] - bounds[0] || 1;
+      const height = bounds[3] - bounds[1] || 1;
+      parts.push({
+        id: definition.id,
+        group: definition.group,
+        label: definition.label,
+        side: definition.side,
+        base: definition.base,
+        fixed: Boolean(definition.fixed),
+        pickTarget: definition.pickTarget,
+        pos: new Float32Array(indices.flatMap(i => transform(node, pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]))),
+        normal: new Float32Array(indices.flatMap(i => transform(node, normal[i * 3], normal[i * 3 + 1], normal[i * 3 + 2], true))),
+        uv: new Float32Array(indices.flatMap(i => [(uv[i * 2] - bounds[0]) / width, (uv[i * 2 + 1] - bounds[1]) / height]))
+      });
+    }
+  }
+  if (parts.length !== Object.keys(definitions).length) {
+    throw new Error('Incomplete ' + modelName + ' model: ' + parts.length + ' of ' + Object.keys(definitions).length + ' meshes');
+  }
+  const minimum = [Infinity, Infinity, Infinity], maximum = [-Infinity, -Infinity, -Infinity];
+  parts.forEach(part => part.pos.forEach((value, i) => {
+    const axis = i % 3;
+    minimum[axis] = Math.min(minimum[axis], value);
+    maximum[axis] = Math.max(maximum[axis], value);
+  }));
+  const center = minimum.map((value, axis) => (value + maximum[axis]) / 2);
+  const scale = 1.18 / Math.max(...maximum.map((value, axis) => value - minimum[axis]));
+  parts.forEach(part => part.pos.forEach((value, i) => {
+    const axis = i % 3;
+    part.pos[i] = (value - center[axis]) * scale + (axis === 1 ? .91 : 0);
+  }));
+  return parts;
+}
+
+function readCat2(arrayBuffer) {
+  return readPartitionedModel(arrayBuffer, {
+    'rabbit-head': { id: 'cat2_head', group: 0, label: '头部', base: [.91, .81, .77] },
+    'rabbit-body-back': { id: 'cat2_body_back', group: 1, label: '身体', side: 'back', base: [.91, .83, .79] },
+    'rabbit-body-front': { id: 'cat2_body_front', group: 1, label: '身体', side: 'front', base: [.91, .83, .79] },
+    'rabbit-ear-left': { id: 'cat2_ear_left', group: 2, label: '耳朵', side: 'left', base: [.92, .82, .78] },
+    'rabbit-ear-right': { id: 'cat2_ear_right', group: 2, label: '耳朵', side: 'right', base: [.92, .82, .78] },
+    'rabbit-arm-back': { id: 'cat2_arm_back', group: 3, label: '手臂', side: 'back', base: [.88, .77, .74] },
+    'rabbit-arm-front': { id: 'cat2_arm_front', group: 3, label: '手臂', side: 'front', base: [.88, .77, .74] },
+    'rabbit-leg-back': { id: 'cat2_leg_back', group: 4, label: '腿部', side: 'back', base: [.91, .83, .79] },
+    'rabbit-leg-front': { id: 'cat2_leg_front', group: 4, label: '腿部', side: 'front', base: [.91, .83, .79] }
+  }, 'cat2');
+}
+
+function readWhale(arrayBuffer) {
+  return readPartitionedModel(arrayBuffer, {
+    'whale-body-left': { id: 'whale_body_left', group: 0, label: '身体', side: 'left', base: [.38, .64, .81] },
+    'whale-body-right': { id: 'whale_body_right', group: 0, label: '身体', side: 'right', base: [.38, .64, .81] },
+    'whale-belly': { id: 'whale_belly', group: 1, label: '腹部', base: [.9, .91, .87] },
+    'whale-fin-left': { id: 'whale_fin_left', group: 2, label: '胸鳍', side: 'left', base: [.38, .64, .81] },
+    'whale-fin-right': { id: 'whale_fin_right', group: 2, label: '胸鳍', side: 'right', base: [.38, .64, .81] },
+    'whale-tail-top': { id: 'whale_tail_top', group: 3, label: '尾巴', side: 'top', base: [.38, .64, .81] },
+    'whale-tail-bottom': { id: 'whale_tail_bottom', group: 3, label: '尾巴', side: 'bottom', base: [.38, .64, .81] }
+  }, 'whale');
+}
+
+function readCat3(arrayBuffer) {
+  return readPartitionedModel(arrayBuffer, {
+    'open-cat-body-back': { id: 'cat3_body_back', group: 0, label: '身体', side: 'back', base: [.68, .67, .64] },
+    'open-cat-body-front': { id: 'cat3_body_front', group: 0, label: '身体', side: 'front', base: [.68, .67, .64] },
+    'open-cat-tail': { id: 'cat3_tail', group: 1, label: '尾巴', base: [.68, .67, .64] },
+    'open-cat-eye-left': { id: 'cat3_eye_left', group: 0, label: '眼睛', base: [.005, .005, .005], fixed: true, pickTarget: 'cat3_body_front' },
+    'open-cat-eye-right': { id: 'cat3_eye_right', group: 0, label: '眼睛', base: [.005, .005, .005], fixed: true, pickTarget: 'cat3_body_front' }
+  }, 'cat3');
+}
+
 function createBear(gl, buffer, options = {}) {
   const cushion = options.modelId === 'cushion';
   const rabbit = options.modelId === 'rabbit';
+  const rabbit2 = options.modelId === 'rabbit2';
   const cat = options.modelId === 'cat';
+  const cat2 = options.modelId === 'cat2';
+  const whale = options.modelId === 'whale';
+  const cat3 = options.modelId === 'cat3';
   const transparentBackground = Boolean(options.transparentBackground);
-  const parts = cushion ? readCushion(buffer) : rabbit ? readRabbit(buffer) : cat ? readCat(buffer) : readBear(buffer);
+  const parts = cushion ? readCushion(buffer) : rabbit ? readRabbit(buffer) : rabbit2 ? readRabbit2(buffer) : cat2 ? readCat2(buffer) : whale ? readWhale(buffer) : cat3 ? readCat3(buffer) : cat ? readCat(buffer) : readBear(buffer);
   // Center the actual mesh, then fit all eight box corners to the current orbit.
   const minimum=[Infinity,Infinity,Infinity],maximum=[-Infinity,-Infinity,-Infinity];
   parts.forEach(part=>part.pos.forEach((value,i)=>{
@@ -633,7 +929,7 @@ function createBear(gl, buffer, options = {}) {
   const assignments = new Map();
   const adjustable = parts.filter(p => !p.fixed);
 
-  let selected = cushion ? 'cushion_top' : rabbit ? 'rabbit_head_front' : cat ? 'cat_head_front' : 'head_front';
+  let selected = cushion ? 'cushion_top' : rabbit ? 'rabbit_head_front' : rabbit2 ? 'rabbit2_head_front' : cat2 ? 'cat2_head' : whale ? 'whale_body_left' : cat3 ? 'cat3_body_front' : cat ? 'cat_head_front' : 'head_front';
   let selectedGroup = null;
   let selectionConfirmed = false;
   let yaw = 0;
@@ -859,7 +1155,7 @@ function createBear(gl, buffer, options = {}) {
 
       const tex = material || textures.get('empty');
 
-      const isSelected=(selectedGroup!==null&&p.group===selectedGroup)||p.id===(preview?.part.id||selected);
+      const isSelected=!p.fixed&&((selectedGroup!==null&&p.group===selectedGroup)||p.id===(preview?.part.id||selected));
       gl.uniform3fv(uniform.uCenter,p.center);
       if(isSelected){
         gl.uniform1f(uniform.uSelected,1);
@@ -958,7 +1254,7 @@ function createBear(gl, buffer, options = {}) {
 
         if (z > nearest) {
           nearest = z;
-          best = part.fixed ? 'head_front' : part.id;
+          best = part.fixed ? (part.pickTarget || 'head_front') : part.id;
         }
       }
     }

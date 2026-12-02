@@ -10,3 +10,4 @@
 .measure-page .actions{width:100%;align-items:stretch}
 .measure-page .actions button{flex:1 1 0%;width:0!important;min-width:0;max-width:none!important;box-sizing:border-box;text-align:center}
 .measure-page .canvas-wrap{margin-left:auto;margin-right:auto}
+

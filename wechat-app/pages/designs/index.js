@@ -7,8 +7,8 @@ Page({
   data: { t: copy.en, language: 'en', records: [], managing: false, selectedIds: [], deleteIds: [], error: '', repairItems: [] },
   onShow() {
     this.closed=false;
-    if(!this.thumbnailAttempts)this.thumbnailAttempts=new Set();
-    if(!this.failedThumbnails)this.failedThumbnails=new Set();
+    this.thumbnailAttempts=new Set();
+    this.failedThumbnails=new Set();
     const language = getLanguage()
     this.setData({ language, t: copy[language] })
     wx.setNavigationBarTitle({ title: copy[language].title })
@@ -21,8 +21,7 @@ Page({
         return {
           id: record.id, name: record.name, date: displayDate(record.updatedAt),
           modelId: model.id, modelName: model.names[this.data.language],
-          thumbnail: record.thumbnailVersion===2&&!this.failedThumbnails?.has(record.id)?record.thumbnail:model.thumbnail,
-          thumbnails: designView(record.design, record.fabrics, model.parts[this.data.language], this.data.t.fabric, model.id).thumbnails,
+          thumbnail: record.thumbnailVersion===3&&!this.failedThumbnails.has(record.id)?record.thumbnail:'',
           selected: this.data.selectedIds.includes(record.id)
         }
       })
@@ -35,13 +34,14 @@ Page({
   },
   onUnload(){this.closed=true;},
   thumbnailError(event){
-    this.failedThumbnails.add(event.currentTarget.dataset.id);
+    const id=event.currentTarget.dataset.id;
+    this.failedThumbnails.add(id);
     this.refresh();
   },
   repairNextThumbnail(){
     if(this.closed||this.repairActive)return;
     const record=listDesigns().find(item=>
-      (item.thumbnailVersion!==2||!item.thumbnail||this.failedThumbnails.has(item.id))&&!this.thumbnailAttempts.has(item.id));
+      (item.thumbnailVersion!==3||!item.thumbnail||this.failedThumbnails.has(item.id))&&!this.thumbnailAttempts.has(item.id));
     if(!record){this.setData({repairItems:[]});return;}
     this.thumbnailAttempts.add(record.id);
     this.repairActive=record;

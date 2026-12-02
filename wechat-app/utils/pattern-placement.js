@@ -33,6 +33,7 @@ function texturePlacement(piece, layout) {
 }
 
 function shapeFor(part, modelId, slot) {
+  if (modelId === 'cat2' || modelId === 'whale' || modelId === 'cat3') return getModel(modelId).faces[part]?.[slot] || 'circle'
   if (modelId === 'cat') return [
     ['cat_head_front', 'cat_head_back'],
     ['cat_body_front', 'cat_body_back']
@@ -41,6 +42,14 @@ function shapeFor(part, modelId, slot) {
     ['rabbit_head_front', 'rabbit_head_back'],
     ['rabbit_body_front', 'rabbit_body_back'],
     ['rabbit_left_ear_front', 'rabbit_left_ear_back', 'rabbit_right_ear_front', 'rabbit_right_ear_back']
+  ][part]?.[slot] || 'circle'
+  if (modelId === 'rabbit2') return [
+    ['rabbit2_head_front', 'rabbit2_head_back'],
+    ['rabbit2_body_front', 'rabbit2_body_back'],
+    ['rabbit2_left_ear_front', 'rabbit2_left_ear_back', 'rabbit2_right_ear_front', 'rabbit2_right_ear_back'],
+    ['rabbit2_left_arm_front', 'rabbit2_left_arm_back', 'rabbit2_right_arm_front', 'rabbit2_right_arm_back'],
+    ['rabbit2_left_leg_front', 'rabbit2_left_leg_back', 'rabbit2_right_leg_front', 'rabbit2_right_leg_back'],
+    ['rabbit2_decoration']
   ][part]?.[slot] || 'circle'
   if (modelId === 'cushion') return part === 2 ? (slot === 0 ? 'cushion_side_a' : 'cushion_side_b') : 'circle'
   if (part === 0) return 'head'

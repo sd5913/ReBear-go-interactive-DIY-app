@@ -24,3 +24,4 @@
 .trash-symbol::before{position:absolute;top:-5rpx;left:-4rpx;width:28rpx;height:3rpx;border-radius:3rpx;background:#cc8179;content:''}
 .trash-symbol::after{position:absolute;top:-9rpx;left:6rpx;width:8rpx;height:4rpx;border:2rpx solid #cc8179;border-bottom:0;border-radius:4rpx 4rpx 0 0;content:''}
 .selected-card .delete-icon{background:#fff0ee}
+

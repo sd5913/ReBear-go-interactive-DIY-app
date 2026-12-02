@@ -2,6 +2,142 @@ const { faces, migrateDesign } = require('./bear-layout')
 
 const models = [
   {
+    id: 'cat2',
+    names: { zh: '趴趴猫', en: 'Puffy Cat' },
+    asset: '/assets/cat2/趴趴猫.glb',
+    thumbnail: '/assets/cat2/趴趴猫_缩略图.png',
+    difficulty: 3,
+    uvAtlas: '/assets/cat2/趴趴猫_UV.png',
+    uvAtlasSize: [1024, 1024],
+    faces: [
+      ['cat2_head'],
+      ['cat2_body_back', 'cat2_body_front'],
+      ['cat2_ear_left', 'cat2_ear_right'],
+      ['cat2_arm_back', 'cat2_arm_front'],
+      ['cat2_leg_back', 'cat2_leg_front']
+    ],
+    pieceMasks: [
+      ['/package-design/assets/cat2/cat2_head.png'],
+      ['/package-design/assets/cat2/cat2_body_back.png', '/package-design/assets/cat2/cat2_body_front.png'],
+      ['/package-design/assets/cat2/cat2_ear_left.png', '/package-design/assets/cat2/cat2_ear_right.png'],
+      ['/package-design/assets/cat2/cat2_arm_back.png', '/package-design/assets/cat2/cat2_arm_front.png'],
+      ['/package-design/assets/cat2/cat2_leg_back.png', '/package-design/assets/cat2/cat2_leg_front.png']
+    ],
+    parts: { zh: ['头部', '身体', '耳朵', '手臂', '腿部'], en: ['Head', 'Body', 'Ears', 'Arms', 'Legs'] },
+    pieceNames: {
+      zh: [['正反面'], ['背面', '正面'], ['左耳', '右耳'], ['背面', '正面'], ['背面', '正面']],
+      en: [['Front + back'], ['Back', 'Front'], ['Left ear', 'Right ear'], ['Back', 'Front'], ['Back', 'Front']]
+    },
+    // Dimensions use the imported 1024px UV atlas at a 1:2 display scale.
+    pieceSizes: [
+      [[280, 121]],
+      [[53, 78], [53, 78]],
+      [[112, 83], [107, 78]],
+      [[55, 49], [54, 48]],
+      [[48, 61], [46, 61]]
+    ]
+  },
+  {
+    id: 'whale',
+    names: { zh: '小鲸鱼', en: 'Little Whale' },
+    asset: '/assets/whale/小鲸鱼.glb',
+    thumbnail: '/assets/whale/小鲸鱼_缩略图.png',
+    difficulty: 2,
+    uvAtlas: '/assets/whale/小鲸鱼_UV.png',
+    uvAtlasSize: [1024, 1024],
+    faces: [
+      ['whale_body_left', 'whale_body_right'],
+      ['whale_belly'],
+      ['whale_fin_left', 'whale_fin_right'],
+      ['whale_tail_top', 'whale_tail_bottom']
+    ],
+    pieceMasks: [
+      ['/package-design/assets/whale/whale_body_left.png', '/package-design/assets/whale/whale_body_right.png'],
+      ['/package-design/assets/whale/whale_belly.png'],
+      ['/package-design/assets/whale/whale_fin_left.png', '/package-design/assets/whale/whale_fin_right.png'],
+      ['/package-design/assets/whale/whale_tail_top.png', '/package-design/assets/whale/whale_tail_bottom.png']
+    ],
+    parts: { zh: ['身体', '腹部', '胸鳍', '尾巴'], en: ['Body', 'Belly', 'Fins', 'Tail'] },
+    pieceNames: {
+      zh: [['左侧', '右侧'], ['腹部'], ['左鳍', '右鳍'], ['上片', '下片']],
+      en: [['Left side', 'Right side'], ['Belly'], ['Left fin', 'Right fin'], ['Top', 'Bottom']]
+    },
+    pieceSizes: [
+      [[141, 224], [148, 229]],
+      [[126, 205]],
+      [[99, 59], [106, 61]],
+      [[144, 69], [132, 60]]
+    ]
+  },
+  {
+    id: 'rabbit2',
+    names: { zh: '小兔（新款）', en: 'Rabbit 2' },
+    asset: '/assets/rabbit2/rabbit2-runtime.glb',
+    thumbnail: '/assets/rabbit2/rabbit2.png',
+    difficulty: 3,
+    uvAtlas: '/assets/rabbit2/rabbit2-uv.png',
+    uvAtlasSize: [512, 512],
+    faces: [
+      ['rabbit2_head_front', 'rabbit2_head_back'],
+      ['rabbit2_body_front', 'rabbit2_body_back'],
+      ['rabbit2_left_ear_front', 'rabbit2_left_ear_back', 'rabbit2_right_ear_front', 'rabbit2_right_ear_back'],
+      ['rabbit2_left_arm_front', 'rabbit2_left_arm_back', 'rabbit2_right_arm_front', 'rabbit2_right_arm_back'],
+      ['rabbit2_left_leg_front', 'rabbit2_left_leg_back', 'rabbit2_right_leg_front', 'rabbit2_right_leg_back'],
+      ['rabbit2_decoration']
+    ],
+    pieceMasks: [
+      ['/package-design/assets/rabbit2/head-front.png', '/package-design/assets/rabbit2/head-back.png'],
+      ['/package-design/assets/rabbit2/body-front.png', '/package-design/assets/rabbit2/body-back.png'],
+      [
+        '/package-design/assets/rabbit2/left-ear-front.png',
+        '/package-design/assets/rabbit2/left-ear-back.png',
+        '/package-design/assets/rabbit2/right-ear-front.png',
+        '/package-design/assets/rabbit2/right-ear-back.png'
+      ],
+      [
+        '/package-design/assets/rabbit2/left-arm-front.png',
+        '/package-design/assets/rabbit2/left-arm-back.png',
+        '/package-design/assets/rabbit2/right-arm-front.png',
+        '/package-design/assets/rabbit2/right-arm-back.png'
+      ],
+      [
+        '/package-design/assets/rabbit2/left-leg-front.png',
+        '/package-design/assets/rabbit2/left-leg-back.png',
+        '/package-design/assets/rabbit2/right-leg-front.png',
+        '/package-design/assets/rabbit2/right-leg-back.png'
+      ],
+      ['/package-design/assets/rabbit2/decoration.png']
+    ],
+    parts: { zh: ['头部', '身体', '耳朵', '手臂', '腿部', '装饰'], en: ['Head', 'Body', 'Ears', 'Arms', 'Legs', 'Decoration'] },
+    pieceNames: {
+      zh: [
+        ['正面', '背面'],
+        ['正面', '背面'],
+        ['左耳正面', '左耳背面', '右耳正面', '右耳背面'],
+        ['左臂正面', '左臂背面', '右臂正面', '右臂背面'],
+        ['左腿正面', '左腿背面', '右腿正面', '右腿背面'],
+        ['装饰']
+      ],
+      en: [
+        ['Front', 'Back'],
+        ['Front', 'Back'],
+        ['Left ear front', 'Left ear back', 'Right ear front', 'Right ear back'],
+        ['Left arm front', 'Left arm back', 'Right arm front', 'Right arm back'],
+        ['Left leg front', 'Left leg back', 'Right leg front', 'Right leg back'],
+        ['Decoration']
+      ]
+    },
+    // Dimensions follow each cut island's bounds in rabbit2-uv.png (512 px).
+    pieceSizes: [
+      [[100, 131], [104, 131]],
+      [[138, 141], [138, 138]],
+      [[42, 113], [40, 114], [41, 106], [39, 104]],
+      [[43, 78], [44, 76], [38, 70], [38, 69]],
+      [[39, 89], [40, 90], [42, 97], [43, 97]],
+      [[55, 58]]
+    ]
+  },
+  {
     id: 'bear',
     names: { zh: '小熊', en: 'Bear' },
     asset: '/assets/bear-material/bear.glb',
@@ -109,11 +245,38 @@ const models = [
       [[116, 134], [116, 134]],
       [[120, 257], [120, 257]]
     ]
+  },
+  {
+    id: 'cat3',
+    names: { zh: '张手小猫', en: 'Open-Arms Cat' },
+    asset: '/assets/cat3/张手小猫.glb',
+    thumbnail: '/assets/cat3/张手小猫_缩略图.png',
+    difficulty: 2,
+    uvAtlas: '/assets/cat3/张手小猫_UV.png',
+    uvAtlasSize: [1024, 1024],
+    faces: [
+      ['cat3_body_back', 'cat3_body_front'],
+      ['cat3_tail']
+    ],
+    pieceMasks: [
+      ['/package-design/assets/cat3/cat3_body_back.png', '/package-design/assets/cat3/cat3_body_front.png'],
+      ['/package-design/assets/cat3/cat3_tail.png']
+    ],
+    parts: { zh: ['身体', '尾巴'], en: ['Body', 'Tail'] },
+    pieceNames: {
+      zh: [['背面', '正面'], ['尾巴']],
+      en: [['Back', 'Front'], ['Tail']]
+    },
+    // Sizes follow the imported UV island bounds at a 1:2 display scale.
+    pieceSizes: [
+      [[235, 263], [241, 267]],
+      [[119, 136]]
+    ]
   }
 ]
 
 function getModel(id) {
-  return models.find(model => model.id === id) || models[0]
+  return models.find(model => model.id === id) || models.find(model => model.id === 'bear')
 }
 
 function draftKey(id) {

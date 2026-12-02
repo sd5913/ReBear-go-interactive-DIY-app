@@ -49,7 +49,7 @@ Component({
     updateSelectedGroup(){if(this.bear&&this.data.selectable)this.bear.selectGroup(this.data.selectedPart,this.data.confirmed);},
     showCelebration(value){
       if(!value||!Number.isInteger(value.part)||value.part<0)return;
-      const positions=[{x:50,y:25},{x:50,y:60},{x:50,y:24},{x:50,y:56}];
+      const positions=[{x:50,y:25},{x:50,y:60},{x:50,y:24},{x:50,y:56},{x:50,y:82},{x:50,y:43}];
       const pos=this.partAnchors?.[value.part]||positions[value.part]||positions[0];
       clearTimeout(this.celebrationTimer);
       this.setData({celebrating:false},()=>{
@@ -76,9 +76,15 @@ Component({
       const output=await new Promise((resolve,reject)=>wx.canvasToTempFilePath({canvas,fileType:'png',
         destWidth:Math.round(480*width/Math.max(width,height)),destHeight:Math.round(480*height/Math.max(width,height)),
         success:resolve,fail:reject},this));
-      const path=wx.env.USER_DATA_PATH+'/rebear-preview-'+Date.now()+'-'+Math.random().toString(36).slice(2,6)+'.png';
-      await new Promise((resolve,reject)=>wx.getFileSystemManager().copyFile({srcPath:output.tempFilePath,destPath:path,success:resolve,fail:reject}));
-      return path;
+      const fs=wx.getFileSystemManager();
+      try{
+        const saved=await new Promise((resolve,reject)=>fs.saveFile({tempFilePath:output.tempFilePath,success:resolve,fail:reject}));
+        return saved.savedFilePath||output.tempFilePath;
+      }catch(error){
+        // Keep the valid canvas temp path usable in this session if persistent saving fails.
+        console.warn('Could not persist model preview; using its temporary path',error);
+        return output.tempFilePath;
+      }
     },
     updateCanvasHeight(done){
       const info=wx.getWindowInfo?wx.getWindowInfo():wx.getSystemInfoSync();
@@ -122,7 +128,7 @@ Component({
         front:'Top',back:'Bottom',viewHint:'Drag the cushion to view it from different angles.',
         hint:'Drag the cushion to rotate it, or drag a fabric onto it.'
       }:{front:'看上面',back:'看下面',viewHint:'拖动坐垫查看各个角度。',hint:'拖动坐垫旋转，也可以把下方布料拖到坐垫上。'});
-      if(this.data.modelId==='rabbit')Object.assign(t,this.data.language==='en'?{
+      if(this.data.modelId==='rabbit'||this.data.modelId==='rabbit2')Object.assign(t,this.data.language==='en'?{
         viewHint:'Drag the rabbit to view it from different angles.',
         hint:'Drag the rabbit to rotate it, or drag a fabric onto it.'
       }:{viewHint:'拖动小兔查看各个角度。',hint:'拖动小兔旋转，也可以把下方布料拖到小兔身上。'});
