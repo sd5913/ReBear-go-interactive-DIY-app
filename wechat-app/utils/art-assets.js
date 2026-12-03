@@ -4,6 +4,8 @@ const stages = ['pattern', 'cut', 'sew', 'stuff', 'assemble']
 function artModelId(modelId) {
   if (modelId === 'rabbit2') return 'rabbit'
   if (modelId === 'cat2') return 'cat'
+  if (modelId === 'pocket-cat') return 'cat'
+  if (modelId === 'elephant') return 'bear'
   if (modelId === 'cat3') return 'cat'
   if (modelId === 'whale') return 'bear'
   return modelId

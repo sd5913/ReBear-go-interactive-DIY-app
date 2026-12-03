@@ -2,6 +2,45 @@ const { faces, migrateDesign } = require('./bear-layout')
 
 const models = [
   {
+    id: 'elephant',
+    names: { zh: '小象', en: 'Elephant' },
+    asset: '/assets/elephant/elephant.glb',
+    thumbnail: '/assets/elephant/elephant.png',
+    difficulty: 2,
+    uvAtlas: '/assets/elephant/elephant-uv.png',
+    uvAtlasSize: [512, 512],
+    faces: [
+      ['elephant_head'],
+      ['elephant_body_front', 'elephant_body_back'],
+      ['elephant_ear_left_front', 'elephant_ear_left_back', 'elephant_ear_right_front', 'elephant_ear_right_back'],
+      ['elephant_arm_left', 'elephant_arm_right']
+    ],
+    pieceMasks: [
+      ['/package-design/assets/elephant/elephant_head.png'],
+      ['/package-design/assets/elephant/elephant_body_front.png', '/package-design/assets/elephant/elephant_body_back.png'],
+      [
+        '/package-design/assets/elephant/elephant_ear_left_front.png',
+        '/package-design/assets/elephant/elephant_ear_left_back.png',
+        '/package-design/assets/elephant/elephant_ear_right_front.png',
+        '/package-design/assets/elephant/elephant_ear_right_back.png'
+      ],
+      ['/package-design/assets/elephant/elephant_arm_left.png', '/package-design/assets/elephant/elephant_arm_right.png']
+    ],
+    parts: { zh: ['头部', '身体', '耳朵', '手臂'], en: ['Head', 'Body', 'Ears', 'Arms'] },
+    pieceNames: {
+      zh: [['正反面'], ['正面', '背面'], ['左耳正面', '左耳背面', '右耳正面', '右耳背面'], ['左臂', '右臂']],
+      en: [['Front + back'], ['Front', 'Back'], ['Left ear front', 'Left ear back', 'Right ear front', 'Right ear back'], ['Left arm', 'Right arm']]
+    },
+    // The visible mask matches half-scale UV bounds; each slot adds 10rpx of
+    // placement/seam room on every edge.
+    pieceSizes: [
+      [[108, 139]],
+      [[85, 93], [86, 92]],
+      [[55, 59], [55, 59], [55, 59], [54, 60]],
+      [[104, 127], [67, 67]]
+    ]
+  },
+  {
     id: 'cat2',
     names: { zh: '趴趴猫', en: 'Puffy Cat' },
     asset: '/assets/cat2/趴趴猫.glb',
@@ -35,6 +74,33 @@ const models = [
       [[112, 83], [107, 78]],
       [[55, 49], [54, 48]],
       [[48, 61], [46, 61]]
+    ]
+  },
+  {
+    id: 'pocket-cat',
+    names: { zh: '口袋猫', en: 'Pocket Cat' },
+    asset: '/assets/pocket-cat/pocket-cat.glb',
+    thumbnail: '/assets/pocket-cat/pocket-cat.png',
+    difficulty: 2,
+    uvAtlas: '/assets/pocket-cat/pokcetcat-uv.png',
+    uvAtlasSize: [512, 512],
+    faces: [
+      ['pocket_cat_head_front', 'pocket_cat_head_back'],
+      ['pocket_cat_body_front', 'pocket_cat_body_back']
+    ],
+    pieceMasks: [
+      ['/package-design/assets/pocket-cat/pocket_cat_head_front.png', '/package-design/assets/pocket-cat/pocket_cat_head_back.png'],
+      ['/package-design/assets/pocket-cat/pocket_cat_body_front.png', '/package-design/assets/pocket-cat/pocket_cat_body_back.png']
+    ],
+    parts: { zh: ['头部', '身体'], en: ['Head', 'Body'] },
+    pieceNames: {
+      zh: [['正面', '背面'], ['正面', '背面']],
+      en: [['Front', 'Back'], ['Front', 'Back']]
+    },
+    // Head panels use the complete front/back UV layouts at half the 512px atlas scale.
+    pieceSizes: [
+      [[117, 128], [139, 141]],
+      [[255, 255], [128, 112]]
     ]
   },
   {

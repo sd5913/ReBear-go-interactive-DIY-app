@@ -62,6 +62,14 @@
       {
         "type": "file",
         "value": "assets/cat3/张手小猫_UV.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/pocket-cat/pokcetcat-uv.png"
+      },
+      {
+        "type": "file",
+        "value": "assets/elephant/elephant-uv.png"
       }
     ],
     "include": []

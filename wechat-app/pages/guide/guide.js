@@ -3,6 +3,7 @@ Object.assign(copy.zh,{stepsLabel:['01 准备布料','02 拼布设计','03 制�
 const { getLanguage } = require('../../utils/i18n')
 const { patternArt } = require('../../utils/art-assets')
 const saveCopy = require('../../utils/design-copy')
+const { migrateStoredFabricImages } = require('../../utils/fabric-assets')
 const { getModel, draftKey, activeModelId, migrateModelDesign } = require('../../utils/model-catalog')
 const { findDesign, designView, saveDesign, isComplete } = require('../../utils/design-records')
 
@@ -86,13 +87,14 @@ Page({
   },
   inputName(event) { this.setData({name: event.detail.value}) },
   closeFinish() { if (!this.data.saving) this.setData({finished: false, error: ''}) },
-  save() {
+  async save() {
     if (this.data.saving) return
     const name = this.data.name.trim()
     if (!name) { this.setData({error: this.data.saveText.nameRequired}); return }
     this.setData({saving: true, error: ''})
     try {
-      const record = saveDesign(name, this.design, this.fabrics, this.id, this.modelId)
+      const migrated = await migrateStoredFabricImages(this.fabrics)
+      const record = saveDesign(name, this.design, migrated.extraFabrics, this.id, this.modelId)
       this.id = record.id
       wx.redirectTo({
         url: '/pages/design-saved/index?id=' + encodeURIComponent(record.id),

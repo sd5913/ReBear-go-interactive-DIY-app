@@ -8,11 +8,11 @@ Object.assign(texts.zh,{a4:'A4 估算',photoHint:'将单层布料和完整 A4 �
 Object.assign(texts.zh, {title: '布料库', preview: '选布料，开始设计', photoTitle: '上传布料', photoHint: '选择照片，标记布料并测量尺寸。', camera: '拍摄照片', album: '从相册选择', selected: '已选', selectHint: '选择本次设计要用的布料', deleteHint: '相关裁片将取消分配，已保存的设计稿会保留。'});
 Object.assign(texts.en, {title: 'Fabric Library', preview: 'Design with Selected Fabrics', selected: 'Selected', selectHint: 'Choose fabrics for this design'});
 const { models, draftKey } = require('../../utils/model-catalog');
-const { SAMPLE_STRIPES_IMAGE, normalizeFabrics } = require('../../utils/fabric-assets');
+const { SAMPLE_STRIPES_IMAGE, normalizeFabrics, migrateStoredFabricImages } = require('../../utils/fabric-assets');
 Page({
  data:{language:'en',selectedCount:0,guideVisible:false,guideLanguage:'en',t:texts.en,items:[],editing:false,sheet:'',deleteId:'',image:'',width:'',height:'',selectionSize:60,x:40,y:40},
  onLoad(options){let language='en';try{language=wx.getStorageSync('rebear-language')==='zh'?'zh':'en'}catch(e){};this.setData({t:texts[language],guideLanguage:language,language});wx.setNavigationBarTitle({title:this.data.t.title});try{this.applyItems(wx.getStorageSync('rebear-fabrics')||[])}catch(e){}if(options.sample==='1')this.sample()},
- onShow(){this.selectedIds=new Set();try{this.applyItems(wx.getStorageSync('rebear-fabrics')||[])}catch(e){}this.setData({sheet:'',guideVisible:false})},
+ async onShow(){this.selectedIds=new Set();this.setData({sheet:'',guideVisible:false});try{const migrated=await migrateStoredFabricImages();this.applyItems(migrated.fabrics)}catch(e){try{this.applyItems(wx.getStorageSync('rebear-fabrics')||[])}catch(_){}}},
  applyItems(items){
    const normalized=normalizeFabrics(items);
    if(normalized!==items){try{wx.setStorageSync('rebear-fabrics',normalized)}catch(e){}items=normalized;}

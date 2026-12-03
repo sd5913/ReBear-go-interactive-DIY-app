@@ -1,4 +1,5 @@
 const G=require('../../utils/a4-geometry');
+const { migrateStoredFabricImages } = require('../../utils/fabric-assets');
 const { models, draftKey } = require('../../utils/model-catalog');
 const copy={zh:{title:'A4 测量试用',paperTitle:'先点出 A4 纸的四个角',clothTitle:'再点出布料的四个顶点',resultTitle:'确认估算结果',clothHint:'同样按顺时针点选四个可用顶点，不要包含缺口、纽扣或破损。',firstEdge:'纸张第 1 → 2 点的边长',short:'短边 21 cm',long:'长边 29.7 cm',undo:'撤销一点',reset:'重新点选',paperNext:'确认 A4，选择布料 →',clothNext:'计算估算尺寸 →',back:'返回上一步',save:'确认并保存布料',replace:'重新选照片',loading:'正在准备照片',working:'正在校正照片',saving:'正在保存',failed:'处理失败，请重试或换一张照片。',points:'请先按顺序点满四个角。',quad:'四个点需要围成不交叉的凸四边形，请调整顺序或位置。',small:'A4 在照片中太小，请靠近拍摄或重新选点。',overlap:'A4 与布料选区不能重叠，请确认选点。',range:'尺寸异常，请检查 A4 四角及短边、长边设置。',horizon:'拍摄角度或选点异常，请尽量从正上方重拍。',file:'原照片已失效，请重新选择。',flat:'布料与完整 A4 纸需放在同一平面，布料单层铺平；这次是估算试用，保存前请用尺子抽查。',bbox:'外接范围（不是四边形的边长）',area:'选区面积',edges:'四边长度（按 1 → 2 → 3 → 4 → 1）',unit:'cm',saved:'A4 估算',clothStep:'布料',resultStep:'结果',trial:'尺寸为估算值，可返回调整角点。透明部分是布料外区域。',retry:'调整布料四角',cancel:'取消测量',storage:'保存失败：小程序本地数据写入失败。如果本地存储空间不足，请删除旧设计或布料后再试。',demoLimit:'当前拼布页仍是交互示意，尚未接入真实比例与越界检查。'},en:{title:'A4 Measurement Trial',paperTitle:'Mark the four A4 corners',clothTitle:'Mark four fabric corners',resultTitle:'Check the estimated result',paperHint:'Start at the paper’s top-left corner and tap clockwise. Use the real paper edges. Drag dots to refine.',clothHint:'Tap four usable fabric corners clockwise. Exclude notches, buttons and damaged areas.',firstEdge:'Paper edge from point 1 to point 2',short:'Short edge · 21 cm',long:'Long edge · 29.7 cm',undo:'Undo Point',reset:'Reset Points',paperNext:'Confirm A4 · Select Fabric →',clothNext:'Estimate Dimensions →',back:'Back a Step',save:'Confirm & Save Fabric',replace:'Choose Another Photo',loading:'Preparing photo',working:'Rectifying photo',saving:'Saving',failed:'Could not process the photo. Try again or choose another.',points:'Mark all four corners in order first.',quad:'Use four ordered corners forming a convex, non-crossing shape.',small:'The A4 sheet is too small. Move closer or refine the corners.',overlap:'The paper and fabric selections must not overlap.',range:'Unexpected dimensions. Check paper corners and the short/long edge setting.',horizon:'Invalid perspective or points. Retake the photo from above.',file:'The original photo is unavailable. Choose it again.',flat:'Lay single-layer fabric and a complete A4 sheet on the same flat surface. This is an estimate: spot-check with a ruler.',bbox:'Bounding size (not the four edge lengths)',area:'Selected area',edges:'Edge lengths (1 → 2 → 3 → 4 → 1)',unit:'cm',saved:'A4 estimate',clothStep:'Fabric',resultStep:'Result',trial:'Estimated dimensions. Go back to adjust corners. Transparent areas lie outside the fabric.',retry:'Adjust Fabric Corners',cancel:'Cancel Measurement',storage:'Save failed while writing local mini-program data. If storage is full, delete older designs or fabrics and try again.',demoLimit:'The patchwork page remains an interaction demo, without physical-scale or boundary checks.'}};
 
@@ -79,10 +80,6 @@ Page({
    const m=this.measurement;
    const item={...(this.old||{}),id:this.editId||('fabric-'+Date.now()),image:this.previewDataUri,original:this.originalDataUri,width:Number(m.width.toFixed(2)),height:Number(m.height.toFixed(2)),measurement:{version:1,method:'a4-four-corners',paper:this.paper.map(p=>({...p})),cloth:this.cloth.map(p=>({...p})),longEdge:this.data.longEdge,polygonCm:m.polygonCm,edgesCm:m.edges,areaCm2:m.area,boundsCm:{width:m.width,height:m.height},estimated:true},selectionSize:100};
    delete item.region;
-   failedAt='fabric-list-read';
-   const stored=wx.getStorageSync('rebear-fabrics');
-   const items=Array.isArray(stored)?stored:[];
-   const updated=items.some(x=>x.id===item.id)?items.map(x=>x.id===item.id?item:x):items.concat(item);
    const drafts=[];
    if(this.editId)models.forEach(model=>{
     const key=draftKey(model.id),before=wx.getStorageSync(key)||{};
@@ -95,6 +92,15 @@ Page({
     });
     if(changed)drafts.push({key,before,design});
    });
+
+   // Move legacy inline photos and the new measurements into persistent files;
+   // storage keeps only wxfile paths instead of duplicating Base64 image data.
+   failedAt='fabric-image-files';
+   const migrated=await migrateStoredFabricImages([item]);
+   const savedItem=migrated.extraFabrics[0];
+   const items=migrated.fabrics;
+   const updated=items.some(x=>x.id===savedItem.id)?items.map(x=>x.id===savedItem.id?savedItem:x):items.concat(savedItem);
+
    failedAt='fabric-list-write';
    try{
     drafts.forEach(draft=>wx.setStorageSync(draft.key,draft.design));
@@ -104,7 +110,7 @@ Page({
     throw error;
    }
    this.saved=true;
-   try{const channel=this.getOpenerEventChannel();if(channel&&channel.emit)channel.emit('saved',{id:item.id})}catch(e){}
+   try{const channel=this.getOpenerEventChannel();if(channel&&channel.emit)channel.emit('saved',{id:savedItem.id})}catch(e){}
    this.setData({busy:false});this.exit();
   }catch(e){
    let storageInfo=null;try{storageInfo=wx.getStorageInfoSync()}catch(storageError){}

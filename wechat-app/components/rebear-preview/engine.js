@@ -709,8 +709,8 @@ const fabrics = [
   }
 ];
 
-// Imported models are read from named, independently selectable GLB meshes.
-// Each mesh keeps its own packed UV islands inside one placement rectangle.
+// Imported models are read from named GLB meshes; UV islands can be assigned
+// to logical front/back panels even when a panel spans more than one mesh.
 function readPartitionedModel(arrayBuffer, definitions, modelName) {
   const header = new DataView(arrayBuffer);
   if (header.getUint32(0, true) !== 0x46546c67 || header.getUint32(4, true) !== 2) {
@@ -755,6 +755,38 @@ function readPartitionedModel(arrayBuffer, definitions, modelName) {
   }
 
   const parts = [];
+  let expectedParts = 0;
+
+  function splitUvPanels(uv, indices) {
+    const triangles = [];
+    for (let i = 0; i < indices.length; i += 3) triangles.push(indices.slice(i, i + 3));
+    const parent = triangles.map((_, i) => i);
+    function root(index) {
+      while (parent[index] !== index) { parent[index] = parent[parent[index]]; index = parent[index]; }
+      return index;
+    }
+    const edges = new Map();
+    triangles.forEach((triangle, triangleIndex) => {
+      for (let edgeIndex = 0; edgeIndex < 3; edgeIndex++) {
+        const a = triangle[edgeIndex], b = triangle[(edgeIndex + 1) % 3];
+        const pointA = uv[a * 2].toFixed(5) + ',' + uv[a * 2 + 1].toFixed(5);
+        const pointB = uv[b * 2].toFixed(5) + ',' + uv[b * 2 + 1].toFixed(5);
+        const key = pointA < pointB ? pointA + '|' + pointB : pointB + '|' + pointA;
+        if (edges.has(key)) {
+          const first = root(triangleIndex), second = root(edges.get(key));
+          if (first !== second) parent[second] = first;
+        } else edges.set(key, triangleIndex);
+      }
+    });
+    const panels = new Map();
+    triangles.forEach((triangle, triangleIndex) => {
+      const key = root(triangleIndex);
+      if (!panels.has(key)) panels.set(key, []);
+      panels.get(key).push(...triangle);
+    });
+    return [...panels.values()].sort((a, b) => b.length - a.length);
+  }
+
   for (const node of doc.nodes || []) {
     const definition = definitions[node.name];
     if (!definition || node.mesh === undefined) continue;
@@ -767,45 +799,70 @@ function readPartitionedModel(arrayBuffer, definitions, modelName) {
       const indices = primitive.indices === undefined
         ? Array.from({ length: pos.length / 3 }, (_, i) => i)
         : Array.from(attribute(primitive.indices));
-      const bounds = [Infinity, Infinity, -Infinity, -Infinity];
-      indices.forEach(index => {
-        bounds[0] = Math.min(bounds[0], uv[index * 2]);
-        bounds[1] = Math.min(bounds[1], uv[index * 2 + 1]);
-        bounds[2] = Math.max(bounds[2], uv[index * 2]);
-        bounds[3] = Math.max(bounds[3], uv[index * 2 + 1]);
-      });
-      const width = bounds[2] - bounds[0] || 1;
-      const height = bounds[3] - bounds[1] || 1;
-      parts.push({
-        id: definition.id,
-        group: definition.group,
-        label: definition.label,
-        side: definition.side,
-        base: definition.base,
-        fixed: Boolean(definition.fixed),
-        pickTarget: definition.pickTarget,
-        pos: new Float32Array(indices.flatMap(i => transform(node, pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]))),
-        normal: new Float32Array(indices.flatMap(i => transform(node, normal[i * 3], normal[i * 3 + 1], normal[i * 3 + 2], true))),
-        uv: new Float32Array(indices.flatMap(i => [(uv[i * 2] - bounds[0]) / width, (uv[i * 2 + 1] - bounds[1]) / height]))
+      const uvPanels = definition.uvPanelIds || definition.uvPanelBounds
+        ? splitUvPanels(uv, indices)
+        : [indices];
+      if (definition.uvPanelIds && uvPanels.length < definition.uvPanelIds.length) {
+        throw new Error('Missing UV islands in ' + modelName + ' mesh: ' + node.name);
+      }
+      const selectedPanels = definition.uvPanelIds ? uvPanels.slice(0, definition.uvPanelIds.length) : [indices];
+      expectedParts += selectedPanels.length;
+      selectedPanels.forEach((panelIndices, panelIndex) => {
+        const bounds = definition.uvPanelBounds?.[panelIndex] || [Infinity, Infinity, -Infinity, -Infinity];
+        if (!definition.uvPanelBounds?.[panelIndex]) panelIndices.forEach(index => {
+          bounds[0] = Math.min(bounds[0], uv[index * 2]);
+          bounds[1] = Math.min(bounds[1], uv[index * 2 + 1]);
+          bounds[2] = Math.max(bounds[2], uv[index * 2]);
+          bounds[3] = Math.max(bounds[3], uv[index * 2 + 1]);
+        });
+        const width = bounds[2] - bounds[0] || 1;
+        const height = bounds[3] - bounds[1] || 1;
+        parts.push({
+          id: definition.uvPanelIds?.[panelIndex] || definition.id,
+          group: definition.group,
+          label: definition.label,
+          side: definition.uvPanelSides?.[panelIndex] || definition.side,
+          base: definition.base || doc.materials?.[primitive.material]?.pbrMetallicRoughness?.baseColorFactor?.slice(0, 3) || [.72, .72, .72],
+          fixed: Boolean(definition.fixed),
+          pickTarget: definition.pickTarget,
+          pos: new Float32Array(panelIndices.flatMap(i => transform(node, pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]))),
+          normal: new Float32Array(panelIndices.flatMap(i => transform(node, normal[i * 3], normal[i * 3 + 1], normal[i * 3 + 2], true))),
+          uv: new Float32Array(panelIndices.flatMap(i => {
+            let u = (uv[i * 2] - bounds[0]) / width;
+            let v = (uv[i * 2 + 1] - bounds[1]) / height;
+            return [u, v];
+          }))
+        });
       });
     }
   }
-  if (parts.length !== Object.keys(definitions).length) {
-    throw new Error('Incomplete ' + modelName + ' model: ' + parts.length + ' of ' + Object.keys(definitions).length + ' meshes');
+  if (parts.length !== expectedParts) {
+    throw new Error('Incomplete ' + modelName + ' model: ' + parts.length + ' of ' + expectedParts + ' meshes');
   }
+  const merged = new Map();
+  parts.forEach(part => {
+    const existing = merged.get(part.id);
+    if (!existing) merged.set(part.id, part);
+    else {
+      existing.pos = new Float32Array([...existing.pos, ...part.pos]);
+      existing.normal = new Float32Array([...existing.normal, ...part.normal]);
+      existing.uv = new Float32Array([...existing.uv, ...part.uv]);
+    }
+  });
+  const modelParts = [...merged.values()];
   const minimum = [Infinity, Infinity, Infinity], maximum = [-Infinity, -Infinity, -Infinity];
-  parts.forEach(part => part.pos.forEach((value, i) => {
+  modelParts.forEach(part => part.pos.forEach((value, i) => {
     const axis = i % 3;
     minimum[axis] = Math.min(minimum[axis], value);
     maximum[axis] = Math.max(maximum[axis], value);
   }));
   const center = minimum.map((value, axis) => (value + maximum[axis]) / 2);
   const scale = 1.18 / Math.max(...maximum.map((value, axis) => value - minimum[axis]));
-  parts.forEach(part => part.pos.forEach((value, i) => {
+  modelParts.forEach(part => part.pos.forEach((value, i) => {
     const axis = i % 3;
     part.pos[i] = (value - center[axis]) * scale + (axis === 1 ? .91 : 0);
   }));
-  return parts;
+  return modelParts;
 }
 
 function readCat2(arrayBuffer) {
@@ -844,16 +901,74 @@ function readCat3(arrayBuffer) {
   }, 'cat3');
 }
 
+function readPocketCat(arrayBuffer) {
+  const frontBounds = [.5426, .1240569, .9989554, .6253];
+  const backBounds = [.0015484, .4491, .5463, .999];
+  return readPartitionedModel(arrayBuffer, {
+    // The front/back cloth panels each span two GLB UV islands across these meshes.
+    'head-front': {
+      uvPanelIds: ['pocket_cat_head_front', 'pocket_cat_head_back'],
+      uvPanelSides: ['front', 'back'],
+      uvPanelBounds: [frontBounds, backBounds],
+      group: 0, label: '头部', base: [.77, .76, .72]
+    },
+    'head-back': {
+      uvPanelIds: ['pocket_cat_head_back', 'pocket_cat_head_front'],
+      uvPanelSides: ['back', 'front'],
+      uvPanelBounds: [backBounds, frontBounds],
+      group: 0, label: '头部', base: [.77, .76, .72]
+    },
+    'legs-front': { id: 'pocket_cat_body_front', group: 1, label: '身体', side: 'front', base: [.10, .16, .24] },
+    'legs-back': { id: 'pocket_cat_body_back', group: 1, label: '身体', side: 'back', base: [.10, .16, .24] },
+    // Preserve the GLB's black base color. The anchor is fixed and only forwards picks to the head.
+    'face-anchor-point': { id: 'pocket_cat_face_anchor', group: 0, label: '眼睛锚点', fixed: true, pickTarget: 'pocket_cat_head_front' }
+  }, 'pocket-cat');
+}
+
+function readElephant(arrayBuffer) {
+  return readPartitionedModel(arrayBuffer, {
+    'head': { id: 'elephant_head', group: 0, label: '头部', base: [.46, .61, .74] },
+    // The front body mesh has one main UV island plus a stray one-triangle island.
+    // Keep the main panel so that the tiny island cannot shrink the whole fabric map.
+    'body-front': {
+      uvPanelIds: ['elephant_body_front'],
+      group: 1, label: '身体', side: 'front', base: [.24, .36, .51]
+    },
+    'body-back': { id: 'elephant_body_back', group: 1, label: '身体', side: 'back', base: [.24, .36, .51] },
+    // Each physical ear has distinct front/back UV islands and each island needs
+    // its own placed cut piece so it matches the four shells in the UV atlas.
+    'ear-left': {
+      uvPanelIds: ['elephant_ear_left_back', 'elephant_ear_left_front'],
+      uvPanelSides: ['back', 'front'],
+      group: 2, label: '耳朵',
+      base: [.49, .61, .70]
+    },
+    'ear-right': {
+      uvPanelIds: ['elephant_ear_right_front', 'elephant_ear_right_back'],
+      uvPanelSides: ['front', 'back'],
+      group: 2, label: '耳朵',
+      base: [.49, .61, .70]
+    },
+    'arms-left': { id: 'elephant_arm_left', group: 3, label: '手臂', side: 'left', base: [.24, .36, .51] },
+    'arms-right': { id: 'elephant_arm_right', group: 3, label: '手臂', side: 'right', base: [.24, .36, .51] },
+    // Eye and tie anchor meshes retain their GLB base colors and never receive fabric UVs.
+    'eye-anchor-point': { id: 'elephant_eye_anchor', group: 0, label: '眼睛锚点', fixed: true, pickTarget: 'elephant_head' },
+    'tie-anchor-point': { id: 'elephant_tie_anchor', group: 1, label: '领带锚点', fixed: true, pickTarget: 'elephant_body_front' }
+  }, 'elephant');
+}
+
 function createBear(gl, buffer, options = {}) {
   const cushion = options.modelId === 'cushion';
   const rabbit = options.modelId === 'rabbit';
   const rabbit2 = options.modelId === 'rabbit2';
+  const elephant = options.modelId === 'elephant';
   const cat = options.modelId === 'cat';
   const cat2 = options.modelId === 'cat2';
+  const pocketCat = options.modelId === 'pocket-cat';
   const whale = options.modelId === 'whale';
   const cat3 = options.modelId === 'cat3';
   const transparentBackground = Boolean(options.transparentBackground);
-  const parts = cushion ? readCushion(buffer) : rabbit ? readRabbit(buffer) : rabbit2 ? readRabbit2(buffer) : cat2 ? readCat2(buffer) : whale ? readWhale(buffer) : cat3 ? readCat3(buffer) : cat ? readCat(buffer) : readBear(buffer);
+  const parts = cushion ? readCushion(buffer) : rabbit ? readRabbit(buffer) : rabbit2 ? readRabbit2(buffer) : elephant ? readElephant(buffer) : pocketCat ? readPocketCat(buffer) : cat2 ? readCat2(buffer) : whale ? readWhale(buffer) : cat3 ? readCat3(buffer) : cat ? readCat(buffer) : readBear(buffer);
   // Center the actual mesh, then fit all eight box corners to the current orbit.
   const minimum=[Infinity,Infinity,Infinity],maximum=[-Infinity,-Infinity,-Infinity];
   parts.forEach(part=>part.pos.forEach((value,i)=>{
@@ -929,7 +1044,7 @@ function createBear(gl, buffer, options = {}) {
   const assignments = new Map();
   const adjustable = parts.filter(p => !p.fixed);
 
-  let selected = cushion ? 'cushion_top' : rabbit ? 'rabbit_head_front' : rabbit2 ? 'rabbit2_head_front' : cat2 ? 'cat2_head' : whale ? 'whale_body_left' : cat3 ? 'cat3_body_front' : cat ? 'cat_head_front' : 'head_front';
+  let selected = cushion ? 'cushion_top' : rabbit ? 'rabbit_head_front' : rabbit2 ? 'rabbit2_head_front' : elephant ? 'elephant_head' : pocketCat ? 'pocket_cat_head_front' : cat2 ? 'cat2_head' : whale ? 'whale_body_left' : cat3 ? 'cat3_body_front' : cat ? 'cat_head_front' : 'head_front';
   let selectedGroup = null;
   let selectionConfirmed = false;
   let yaw = 0;

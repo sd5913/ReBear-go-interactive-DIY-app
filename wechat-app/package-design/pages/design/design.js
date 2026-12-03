@@ -76,7 +76,7 @@ const copy = {
 };
 
 const { texturePlacement, validatePlacements } = require('../../../utils/pattern-placement');
-const { normalizeFabrics } = require('../../../utils/fabric-assets');
+const { normalizeFabrics, migrateStoredFabricImages } = require('../../../utils/fabric-assets');
 
 const { findDesign, saveDesign } = require('../../../utils/design-records');
 const { getModel, draftKey, activeModelId, migrateModelDesign, pieceLayout, fabricLayout, pieceMask, pieceSize } = require('../../../utils/model-catalog');
@@ -491,12 +491,21 @@ Page({
       return;
     }
 
+    let x = 15 + index * 38;
+    let y = 25 + index * 15;
+    if (this.modelId === 'elephant' && part === 2) {
+      const [width, height] = this.pieceSizePixels(part, index);
+      const cloth = fabricLayout(this.layout, fabricId);
+      const gap = (this.layout?.padding || 5) * 2;
+      x = Math.min((index % 2) * (width + gap), Math.max(0, (cloth?.width || width) - width));
+      y = Math.min(Math.floor(index / 2) * (height + gap), Math.max(0, (cloth?.height || height) - height));
+    }
     const piece = {
       index,
       label: String.fromCharCode(65 + index),
       fabricId,
-      x: 15 + index * 38,
-      y: 25 + index * 15,
+      x,
+      y,
       angle: 0
     };
 
@@ -940,7 +949,8 @@ Page({
       let thumbnail='';
       const preview=this.selectComponent('#bear-preview');
       if(preview&&preview.captureThumbnail)try{thumbnail=await preview.captureThumbnail();}catch(error){console.warn('Could not capture model preview',error);}
-      saveDesign(this.data.saveName,d,this.library,this.record&&this.record.id,this.modelId,thumbnail);
+      const migrated=await migrateStoredFabricImages(this.library);
+      saveDesign(this.data.saveName,d,migrated.extraFabrics,this.record&&this.record.id,this.modelId,thumbnail);
       try{wx.removeStorageSync(this.draftKey)}catch(_){}
       this.hasChanges=false;
       if(wx.disableAlertBeforeUnload)wx.disableAlertBeforeUnload();
