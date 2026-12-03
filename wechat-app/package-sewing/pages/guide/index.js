@@ -20,6 +20,16 @@ const copy = {
       '棉花不要一次塞太多，保持小熊外形均匀。',
       '检查缝合口，藏针收口，整理线头。'],
     previous: '返回', previousImage: '上一张图片', nextImage: '下一张图片', view: '查看', modalTitle: '按照对应位置裁剪', fabric: '布料', close: '关闭',
+    noFabric: '这个设计还没有可预览的布料。', chooseFabric: '选择要预览的布料',
+    completionTitle: '小熊快完成啦！', completionDescription: '小熊完成啦！准备好把它带回家了吗？', finish: '完成制作，收下我的小熊',
+    fabricStep: '预览图纸与布料', fabricDescription: '先确认纸样数量、布料种类和各部位的对应关系。',
+    processStep: '根据步骤完成', processDescription: '参考下面的制作过程，一步步缝出你的小熊。',
+    fabricHint: '点按布料，可查看它对应的小熊裁片。',
+    rabbitCompletionTitle: '小兔子快完成啦！', rabbitCompletionDescription: '小兔子完成啦！准备好把它带回家了吗？', rabbitFinish: '完成制作，收下我的小兔子',
+    rabbitFabricStep: '预览图纸与布料', rabbitFabricDescription: '先确认头部、身体和耳朵裁片对应的布料。',
+    rabbitProcessStep: '根据步骤完成', rabbitProcessDescription: '跟着图示，完成裁剪、缝合与组装。',
+    rabbitFabricHint: '点按布料，可查看它对应的小兔子裁片。',
+    galleryClose: '关闭图片', galleryPrevious: '上一张', galleryNext: '下一张',
     missing: '找不到此设计，请返回设计库。', back: '返回设计库'
   },
   en: {
@@ -36,30 +46,22 @@ const copy = {
       'Add stuffing gradually to keep the bear evenly shaped.',
       'Check every opening, close it neatly and secure loose threads.'],
     previous: 'Back', previousImage: 'Previous image', nextImage: 'Next image', view: 'View', modalTitle: 'Cut at the assigned positions', fabric: 'Fabric', close: 'Close',
+    noFabric: 'There is no fabric to preview in this design.', chooseFabric: 'Choose a fabric to preview',
+    completionTitle: 'Your bear is almost ready!', completionDescription: 'Your bear is ready! Ready to take your new friend home?', finish: 'Finish sewing · Meet my bear',
+    fabricStep: 'Review patterns and fabrics', fabricDescription: 'Check the pattern pieces, fabrics and their assignments.',
+    processStep: 'Follow the steps', processDescription: 'Use the photos below to sew your bear, one step at a time.',
+    fabricHint: 'Tap a fabric to see its assigned bear pieces.',
+    rabbitCompletionTitle: 'Your little rabbit is almost ready!', rabbitCompletionDescription: 'Your rabbit is ready! Ready to take your new friend home?', rabbitFinish: 'Finish sewing · Meet my rabbit',
+    rabbitFabricStep: 'Review patterns and fabrics', rabbitFabricDescription: 'Check the fabrics assigned to the head, body and ears.',
+    rabbitProcessStep: 'Follow the steps', rabbitProcessDescription: 'Follow the illustrations to cut, sew and assemble your rabbit.',
+    rabbitFabricHint: 'Tap a fabric to see its assigned rabbit pieces.',
+    galleryClose: 'Close image', galleryPrevious: 'Previous image', galleryNext: 'Next image',
     missing: 'This design is unavailable. Return to your designs.', back: 'Back to Designs'
   }
 }
 
-const bearTutorialImages = [
-  [],
-  ['/package-sewing/assets/guide-pattern.jpg'],
-  [
-    '/package-sewing/assets/guide-sew-pieces.jpg',
-    '/package-sewing/assets/guide-sew-body-detail.jpg',
-    '/package-sewing/assets/guide-sew-body.jpg',
-    '/package-sewing/assets/guide-sew-body-shell.jpg'
-  ],
-  [
-    '/package-sewing/assets/guide-stuff-head.jpg',
-    '/package-sewing/assets/guide-sew-body-shell.jpg',
-    '/package-sewing/assets/guide-assembly-detail.jpg',
-    '/package-sewing/assets/guide-assembly.jpg'
-  ],
-  ['/package-sewing/assets/guide-complete-bear.jpg']
-]
-
 Page({
-  data: { t: copy.en, language: 'en', record: null, steps: [], materials: [], selectedMaterial: null, selectedPieces: [], selectedSeams: [], boardWidth: 0, boardHeight: 0, error: '' },
+  data: { t: copy.en, language: 'en', record: null, steps: [], materials: [], showFabricPicker: false, selectedMaterial: null, selectedPieces: [], selectedSeams: [], boardWidth: 0, boardHeight: 0, error: '' },
   onLoad(options) {
     const language = getLanguage()
     const t = copy[language]
@@ -69,6 +71,15 @@ Page({
       const record = findDesign(this.id)
       if (!record) throw new Error('Missing design')
       const model = getModel(record.modelId)
+      if (model.id === 'bear' || model.id === 'rabbit' || model.id === 'cat' || model.id === 'cushion') {
+        const view = designView(record.design, record.fabrics, model.parts[language], t.fabric, model.id)
+        const window = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
+        this.setData({
+          t, language, record, modelId: model.id, materials: view.materials, topInset: window.statusBarHeight || 0,
+          guideCanvas: `/package-sewing/assets/guide-${model.id}-canvas.png`
+        })
+        return
+      }
       const view = designView(record.design, record.fabrics, model.parts[language], t.fabric, model.id)
       this.progressKey = 'rebear-sewing-progress-' + record.id
       const saved = wx.getStorageSync(this.progressKey)
@@ -88,7 +99,16 @@ Page({
             : [t.descriptions[0], t.descriptions[1], '拼接侧围，再与上下面缝合，预留翻口。', '翻到正面，填入珍珠棉。', '用藏针法封闭翻口。']
         }} : {}),
         ...(model.id === 'rabbit' ? { t: { ...t,
-          heading: language === 'en' ? 'Let’s sew your rabbit together' : '跟着步骤，把小兔缝起来',
+          heading: language === 'en' ? 'Let’s sew your little rabbit together' : '跟着步骤，把小兔子缝起来',
+          subtitle: language === 'en' ? 'Take your time, one step at a time · 5 steps' : '慢慢来，每一步都很简单。共 5 个步骤',
+          completionTitle: t.rabbitCompletionTitle,
+          completionDescription: t.rabbitCompletionDescription,
+          finish: t.rabbitFinish,
+          fabricStep: t.rabbitFabricStep,
+          fabricDescription: t.rabbitFabricDescription,
+          processStep: t.rabbitProcessStep,
+          processDescription: t.rabbitProcessDescription,
+          fabricHint: t.rabbitFabricHint,
           titles: language === 'en' ? ['Review rabbit patterns', 'Check and cut the panels', 'Sew the head, body and ears', 'Stuff each part', 'Assemble and close the opening']
             : ['预览小兔裁片与布料', '确认并裁剪布片', '缝合头部、身体与耳朵', '填充各个部位', '组装并封闭翻口'],
           descriptions: language === 'en' ? [t.descriptions[0], t.descriptions[1], 'Sew the front and back panels together, matching the ear pairs.', 'Turn each piece right side out and add stuffing.', 'Attach the ears and close all openings.']
@@ -108,17 +128,9 @@ Page({
           number: String(index + 1).padStart(2, '0'),
           title,
           description: stepCopy.descriptions[index],
-          images: model.id === 'bear'
-            ? index === 0
-              ? (view.materials.length ? [] : ['/assets/art/fabric-checks.jpg'])
-              : bearTutorialImages[index]
-            : [sewingArt(model.id, index)],
+          images: [sewingArt(model.id, index)],
           imageIndex: 0,
-          currentImage: model.id === 'bear'
-            ? index === 0
-              ? (view.materials.length ? '' : '/assets/art/fabric-checks.jpg')
-              : bearTutorialImages[index][0]
-            : sewingArt(model.id, index)
+          currentImage: sewingArt(model.id, index)
         }))
       })
     } catch (_) { this.setData({ t, language, error: t.missing }) }
@@ -144,8 +156,29 @@ Page({
     steps[stepIndex] = { ...step, imageIndex, currentImage: step.images[imageIndex] }
     this.setData({ steps })
   },
+  previewCanvasFabric() {
+    if (!this.data.materials.length) {
+      wx.showToast({ title: this.data.t.noFabric, icon: 'none' })
+      return
+    }
+    if (this.data.materials.length === 1) {
+      this.openMaterialAt(0)
+      return
+    }
+    this.setData({ showFabricPicker: true })
+  },
+  selectCanvasFabric(event) {
+    const index = Number(event.currentTarget.dataset.index)
+    if (!Number.isInteger(index) || !this.data.materials[index]) return
+    this.setData({ showFabricPicker: false })
+    this.openMaterialAt(index)
+  },
+  closeFabricPicker() { this.setData({ showFabricPicker: false }) },
   openMaterial(event) {
-    const material = this.data.materials[Number(event.currentTarget.dataset.index)]
+    this.openMaterialAt(Number(event.currentTarget.dataset.index))
+  },
+  openMaterialAt(index) {
+    const material = this.data.materials[index]
     if (!material) return
     const model = getModel(this.data.modelId)
     const dimensions = fabricDimensions(material)
@@ -218,6 +251,7 @@ Page({
     }).exec()
   },
   closeMaterial() { this.setData({ selectedMaterial: null }) },
+  finish() { wx.reLaunch({ url: '/pages/designs/index' }) },
   back() {
     const previous = getCurrentPages().slice(-2)[0]
     if (previous?.route === 'pages/design-detail/index') wx.navigateBack()

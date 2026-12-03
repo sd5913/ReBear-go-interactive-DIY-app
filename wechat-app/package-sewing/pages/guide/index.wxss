@@ -1,4 +1,16 @@
 page{background-color:#fffbf2;color:#50372b;font-family:'Noto Sans SC','Microsoft YaHei',sans-serif}
+.canvas-guide{position:relative;width:100%;overflow:hidden;background:#fffbf2}
+.canvas-art{position:relative;width:100%}
+.canvas-image{display:block;width:100%;height:auto}
+.canvas-back,.canvas-finish{position:absolute;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:transparent}
+.canvas-back::after,.canvas-finish::after{border:0}
+.canvas-back{top:.5%;left:0;width:25%;height:4%}
+.canvas-finish{bottom:.7%;left:6%;width:88%;height:2.6%}
+.canvas-fabric-preview{position:absolute;top:9.35%;left:9.5%;width:34%;height:2.6%;min-width:0;margin:0;padding:0;border:0;border-radius:12rpx;background:transparent}
+.canvas-fabric-preview::after{border:0}
+.canvas-art-bear .canvas-fabric-preview{top:7.6%;left:9%;width:32%;height:2.7%}
+.canvas-art-cat .canvas-fabric-preview{top:10%;left:9%;width:33%;height:3.2%}
+.canvas-art-cushion .canvas-fabric-preview{top:10.9%;left:9.2%;width:32.5%;height:3.7%}
 .sewing-page{min-height:100vh;padding:0 38.46rpx calc(60rpx + env(safe-area-inset-bottom));background:transparent}
 .sewing-header{display:flex;align-items:center;height:92rpx;border-bottom:2rpx solid #ede2d3}
 .back-button{font-size:58rpx;font-weight:400;padding:0;background:transparent;margin:0 36rpx 0 0;line-height:1;width:36rpx}
@@ -16,7 +28,7 @@ page{background-color:#fffbf2;color:#50372b;font-family:'Noto Sans SC','Microsof
 .step-image-box{position:relative;height:500rpx;width:100%;border-radius:27rpx;overflow:hidden;margin-top:19rpx;background:#f3ecdf}
 .step-image{width:100%;height:100%;display:block}
 .pattern-image{width:89.57%;margin:auto}
-.image-arrow{position:absolute;top:50%;z-index:2;width:48rpx;height:48rpx;min-width:0;margin:0;padding:0;transform:translateY(-50%);border:0;border-radius:0;background:transparent}
+.image-arrow{position:absolute;top:50%;z-index:2;width:58rpx;height:58rpx;min-width:0;margin:0;padding:0;transform:translateY(-50%);border:0;border-radius:50%;background:rgba(255,253,248,.9);color:#50372b;font-size:42rpx;line-height:50rpx;box-shadow:0 2rpx 8rpx rgba(80,55,43,.16)}
 .image-arrow::after{border:0}
 .image-arrow-left{left:12rpx}
 .image-arrow-right{right:12rpx}
@@ -44,6 +56,20 @@ page{background-color:#fffbf2;color:#50372b;font-family:'Noto Sans SC','Microsof
 .modal-seam-canvas{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
 .selected-fabric{font-size:22rpx;color:#967e6b;line-height:1.6;margin-top:16rpx}
 .missing{padding-top:40rpx;line-height:1.7}.missing button{margin-top:30rpx;background:#dae9ed}
+.completion-card{box-sizing:border-box;margin:30rpx 0 0;padding:26rpx 24rpx 22rpx;border-radius:28rpx;background:#f6e0b2}
+.completion-title{font-size:28rpx;font-weight:700;line-height:1.45}
+.completion-description{margin-top:8rpx;color:#967e6b;font-size:20rpx;line-height:1.5}
+.completion-button{width:100%;margin:18rpx 0 0;padding:18rpx 16rpx;border:0;border-radius:18rpx;background:#50372b;color:#fffdf8;font-size:24rpx;font-weight:700;line-height:1.5}
+.completion-button::after{border:0}
+.fabric-picker-mask{position:fixed;inset:0;z-index:35;display:flex;align-items:flex-end;background:rgba(77,52,41,.39)}
+.fabric-picker{box-sizing:border-box;width:100%;max-height:72vh;overflow-y:auto;padding:28rpx 38rpx calc(28rpx + env(safe-area-inset-bottom));border-radius:30rpx 30rpx 0 0;background:#fffdf8}
+.fabric-picker-title{margin-bottom:20rpx;font-size:29rpx;font-weight:700}
+.fabric-picker-item{display:flex;align-items:center;gap:20rpx;padding:18rpx 0;border-top:1rpx solid #eadcc8}
+.fabric-picker-image{width:120rpx;height:120rpx;flex:none;border-radius:14rpx;background:#f3ecdf}
+.fabric-picker-copy{min-width:0}
+.fabric-picker-name{font-size:23rpx;font-weight:700}
+.fabric-picker-meta{margin-top:8rpx;color:#967e6b;font-size:19rpx;line-height:1.5}
+.fabric-picker-close{width:100%;margin-top:16rpx;border-radius:18rpx;background:#dae9ed;font-size:23rpx}
 
 .sewing-header .back-button{width:36rpx!important;min-width:0;flex:0 0 36rpx;margin:0 36rpx 0 0!important}
 .fabric-info .view-fabric{width:127rpx!important;min-width:0;flex:0 0 44rpx;margin:auto 0 -3rpx auto!important}

@@ -17,7 +17,14 @@ Page({
       this.setData({ t, language, record, modelId: model.id, modelName: model.names[language], date: displayDate(record.updatedAt), ...designView(record.design, record.fabrics, model.parts[language], t.fabric, model.id), error: '' })
     } catch (_) { this.setData({ t, language, record: null, error: t.missing }) }
   },
-  guide() { wx.navigateTo({ url: '/package-sewing/pages/guide/index?id=' + encodeURIComponent(this.id) }) },
+  guide() {
+    const record = findDesign(this.id)
+    if (!record) {
+      wx.showToast({ title: this.data.t.missing, icon: 'none' })
+      return
+    }
+    wx.navigateTo({ url: '/package-sewing/pages/guide/index?id=' + encodeURIComponent(this.id) })
+  },
   back() { wx.reLaunch({ url: '/pages/designs/index' }) },
   stop() {}
 })
