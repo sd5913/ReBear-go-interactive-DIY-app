@@ -9,7 +9,13 @@ page{background-color:#fffbf2;color:#50372b;font-family:'Noto Sans SC','Microsof
 .canvas-fabric-preview{position:absolute;top:9.35%;left:9.5%;width:34%;height:2.6%;min-width:0;margin:0;padding:0;border:0;border-radius:12rpx;background:transparent}
 .canvas-fabric-preview::after{border:0}
 .canvas-art-bear .canvas-fabric-preview{top:7.6%;left:9%;width:32%;height:2.7%}
+.canvas-art-rabbit2 .canvas-fabric-preview{top:10%;left:9%;width:33%;height:3.2%}
 .canvas-art-cat .canvas-fabric-preview{top:10%;left:9%;width:33%;height:3.2%}
+.canvas-art-cat2 .canvas-fabric-preview{top:10%;left:9%;width:33%;height:3.2%}
+.canvas-art-cat3 .canvas-fabric-preview{top:10%;left:9%;width:33%;height:3.2%}
+.canvas-art-elephant .canvas-fabric-preview{top:10%;left:9%;width:33%;height:3.2%}
+.canvas-art-pocket-cat .canvas-fabric-preview{top:10%;left:9%;width:33%;height:3.2%}
+.canvas-art-whale .canvas-fabric-preview{top:10%;left:9%;width:33%;height:3.2%}
 .canvas-art-cushion .canvas-fabric-preview{top:10.9%;left:9.2%;width:32.5%;height:3.7%}
 .sewing-page{min-height:100vh;padding:0 38.46rpx calc(60rpx + env(safe-area-inset-bottom));background:transparent}
 .sewing-header{display:flex;align-items:center;height:92rpx;border-bottom:2rpx solid #ede2d3}

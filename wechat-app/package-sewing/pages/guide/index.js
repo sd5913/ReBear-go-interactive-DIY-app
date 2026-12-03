@@ -71,7 +71,7 @@ Page({
       const record = findDesign(this.id)
       if (!record) throw new Error('Missing design')
       const model = getModel(record.modelId)
-      if (model.id === 'bear' || model.id === 'rabbit' || model.id === 'cat' || model.id === 'cushion') {
+      if (model.id === 'bear' || model.id === 'rabbit' || model.id === 'rabbit2' || model.id === 'cat' || model.id === 'cat2' || model.id === 'cat3' || model.id === 'elephant' || model.id === 'pocket-cat' || model.id === 'whale' || model.id === 'cushion') {
         const view = designView(record.design, record.fabrics, model.parts[language], t.fabric, model.id)
         const window = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
         this.setData({
