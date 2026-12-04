@@ -3,6 +3,7 @@
   background: #fff9ed;
   font: 16px/1.55 system-ui, sans-serif;
   color-scheme: light;
+  overscroll-behavior-x: none;
   --ink: #38261b;
   --muted: #675343;
   --accent: #883c26;
@@ -83,7 +84,8 @@ legend { font-weight: 700; padding: 0; margin-bottom: .4rem; }
 .board { display: block; height: auto; margin: auto; }
 .mask { fill: #fff4d685; stroke: #322316; stroke-width: 1.5; }
 .mask.selected { fill: #b5ece0a8; stroke: #144b42; stroke-width: 2.5; }
-.board-panel .mask { cursor: grab; touch-action: none; }
+.board-panel .board { touch-action: none; }
+.board-panel .mask { cursor: grab; }
 .board-panel .mask:active { cursor: grabbing; }
 .cut-line { fill: none; stroke: #1b1714; stroke-width: 2; stroke-dasharray: 5 4; pointer-events: none; }
 .invalid .mask { stroke: #7b1321; fill: #f8a6a7ac; }
