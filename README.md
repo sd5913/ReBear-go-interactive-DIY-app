@@ -122,12 +122,12 @@ Key settings are documented in `wechat-app/project.config.json`, including the M
 
 ## 5. Team Contributions
 
-| Team Member | Role | Responsibilities | Contributions |
-| --- | --- | --- | --- |
-| **XI Yushen** | Project Lead | Coding, 3D Modeling, Bug Fixing | Created 7 3D models and led the development of the project in collaboration with other team members. |
-| **QI Wenzhen** | Team Member | UI/UX Design, Sewing Guide Design, User Testing, Documentation | Developed the sewing-themed IP and navigation design, and collaborated with team members on the app's UI/UX design. |
-| **CHEN Sirui** | Team Member | Coding, 3D Modeling, Bug Fixing | Contributed to the low-fidelity model development, created 3 3D models, and fixed bugs identified during testing. |
-| **Zheng Wenrui** | Team Member | IP Image Design, UI Art Design, Prototype Development, Art Asset Integration | Co-designed the project IP image, produced prototypes and visual assets, and integrated the assets into the WeChat Mini Program. |
+| Team Member | student ID | Role | Responsibilities | Contributions |
+| --- | --- | --- | --- | --- |
+| **XI Yushen** | 26052911g | Project Lead | Coding, 3D Modeling, Bug Fixing | Created 7 3D models and led the development of the project in collaboration with other team members. |
+| **QI Wenzhen** | 26056222g | Team Member | UI/UX Design, Sewing Guide Design, User Testing, Documentation | Developed the sewing-themed IP and navigation design, and collaborated with team members on the app's UI/UX design. |
+| **CHEN Sirui** | 26127723g | Team Member | Coding, 3D Modeling, Bug Fixing | Contributed to the low-fidelity model development, created 3 3D models, and fixed bugs identified during testing. |
+| **Zheng Wenrui** | 26117579g | Team Member | IP Image Design, UI Art Design, Prototype Development, Art Asset Integration | Co-designed the project IP image, produced prototypes and visual assets, and integrated the assets into the WeChat Mini Program. |
 
 ## 6. Project Planning & Weekly Progress
 
