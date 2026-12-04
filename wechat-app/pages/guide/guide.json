@@ -1,8 +1,5 @@
 {
   "navigationBarTitleText": "制作指南",
-  "usingComponents": {
-    "rb-bear": "/components/rb-bear/rb-bear"
-  },
   "navigationBarBackgroundColor": "#fffbf2",
   "navigationBarTextStyle": "black"
 }

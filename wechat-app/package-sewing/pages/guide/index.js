@@ -76,7 +76,7 @@ Page({
         const window = wx.getWindowInfo ? wx.getWindowInfo() : wx.getSystemInfoSync()
         this.setData({
           t, language, record, modelId: model.id, materials: view.materials, topInset: window.statusBarHeight || 0,
-          guideCanvas: `/package-sewing/assets/guide-${model.id}-canvas.png`
+          guideCanvas: `/package-sewing/assets/guide-${model.id}-canvas.jpg`
         })
         return
       }

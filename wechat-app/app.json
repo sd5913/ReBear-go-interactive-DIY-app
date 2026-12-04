@@ -1,8 +1,6 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/fabric/fabric",
-    "pages/models/index",
     "pages/guide/guide",
     "pages/measure/measure",
     "pages/designs/index",
@@ -20,6 +18,48 @@
     {
       "root": "package-sewing",
       "name": "sewing",
+      "pages": [
+        "pages/guide/index"
+      ]
+    },
+    {
+      "root": "package-upload",
+      "name": "upload",
+      "pages": [
+        "pages/fabric/fabric"
+      ]
+    },
+    {
+      "root": "package-models",
+      "name": "models",
+      "pages": [
+        "pages/models/index"
+      ]
+    },
+    {
+      "root": "package-sewing-rabbits",
+      "name": "sewing-rabbits",
+      "pages": [
+        "pages/guide/index"
+      ]
+    },
+    {
+      "root": "package-sewing-cats",
+      "name": "sewing-cats",
+      "pages": [
+        "pages/guide/index"
+      ]
+    },
+    {
+      "root": "package-sewing-home",
+      "name": "sewing-home",
+      "pages": [
+        "pages/guide/index"
+      ]
+    },
+    {
+      "root": "package-sewing-creatures",
+      "name": "sewing-creatures",
       "pages": [
         "pages/guide/index"
       ]

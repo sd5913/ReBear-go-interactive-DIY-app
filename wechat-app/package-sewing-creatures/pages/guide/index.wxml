@@ -1,0 +1,97 @@
+<view wx:if="{{guideCanvas}}" class="canvas-guide" style="padding-top:{{topInset}}px">
+  <view class="canvas-art canvas-art-{{modelId}}">
+    <image class="canvas-image" src="{{guideCanvas}}" mode="widthFix" lazy-load="true"/>
+    <button class="canvas-back" bindtap="back" aria-label="{{t.previous}}"/>
+    <button class="canvas-finish" bindtap="finish" aria-label="完成制作，返回设计库"/>
+    <button class="canvas-fabric-preview" bindtap="previewCanvasFabric" aria-label="{{t.chooseFabric}}"/>
+  </view>
+</view>
+<view wx:else class="sewing-page">
+  <view class="capsule-space" style="height:{{topInset + 34}}px"></view>
+  <view class="sewing-header">
+    <button class="back-button" bindtap="back" aria-label="{{t.previous}}">‹</button>
+    <text class="header-title">{{t.title}}</text>
+    <view class="brand"><image class="brand-icon" src="/assets/art/icon-sewing.png" mode="aspectFit"/> ReBear</view>
+  </view>
+  <block wx:if="{{record}}">
+    <view class="guide-intro">
+      <view class="eyebrow">{{brandText}}</view>
+      <view class="guide-heading">{{t.heading}}</view>
+      <view class="guide-subtitle">{{t.subtitle}}</view>
+    </view>
+    <view class="step-list">
+      <view wx:for="{{steps}}" wx:key="number" class="step-card">
+        <view class="step-tag">STEP {{item.number}}</view>
+        <view class="step-title">{{item.title}}</view>
+        <view class="step-description">{{item.description}}</view>
+        <view wx:if="{{item.images.length}}" class="step-image-box {{index === 0 ? 'pattern-box' : ''}}">
+          <image class="step-image {{index === 0 ? 'pattern-image' : ''}}" src="{{item.currentImage}}" mode="aspectFit" aria-label="{{item.title}}"/>
+          <block wx:if="{{item.images.length > 1}}">
+            <button wx:if="{{item.imageIndex > 0}}" class="image-arrow image-arrow-left" data-step-index="{{index}}" bindtap="showPreviousStepImage" aria-label="{{t.previousImage}}">‹</button>
+            <button wx:if="{{item.imageIndex < item.images.length - 1}}" class="image-arrow image-arrow-right" data-step-index="{{index}}" bindtap="showNextStepImage" aria-label="{{t.nextImage}}">›</button>
+            <view class="image-counter">{{item.imageIndex + 1}} / {{item.images.length}}</view>
+          </block>
+        </view>
+        <block wx:if="{{index === 0}}">
+          <view wx:for="{{materials}}" wx:for-item="material" wx:key="id" class="fabric-card">
+            <view class="fabric-name">{{t.fabric}} · {{material.displayName}}</view>
+            <view class="fabric-preview-row">
+              <image class="fabric-image" src="{{material.image}}" mode="aspectFill"/>
+              <view class="fabric-info">
+                <view class="fabric-size">{{material.width}} × {{material.height}} cm</view>
+                <view class="fabric-parts">{{material.parts}}</view>
+                <button class="view-fabric" data-index="{{index}}" bindtap="openMaterial">{{t.view}}</button>
+              </view>
+            </view>
+          </view>
+        </block>
+        <view class="step-tip"><text>{{t.tipLabel}}</text>{{t.tips[index]}}</view>
+      </view>
+      <view class="completion-card">
+        <view class="completion-title">{{t.completionTitle}}</view>
+        <view class="completion-description">{{t.completionDescription}}</view>
+        <button class="completion-button" bindtap="finish">{{t.finish}}</button>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="missing"><view>{{error}}</view><button bindtap="backToDesigns">{{t.back}}</button></view>
+</view>
+<view wx:if="{{showFabricPicker}}" class="fabric-picker-mask" bindtap="closeFabricPicker">
+  <view class="fabric-picker" catchtap="stop">
+    <view class="fabric-picker-title">{{t.chooseFabric}}</view>
+    <view wx:for="{{materials}}" wx:key="id" class="fabric-picker-item" data-index="{{index}}" bindtap="selectCanvasFabric">
+      <image class="fabric-picker-image" src="{{item.image}}" mode="aspectFill"/>
+      <view class="fabric-picker-copy">
+        <view class="fabric-picker-name">{{t.fabric}} · {{item.displayName}}</view>
+        <view class="fabric-picker-meta">{{item.width}} × {{item.height}} cm · {{item.parts}}</view>
+      </view>
+    </view>
+    <button class="fabric-picker-close" bindtap="closeFabricPicker">{{t.close}}</button>
+  </view>
+</view>
+<view wx:if="{{selectedMaterial}}" class="material-mask" bindtap="closeMaterial">
+  <view class="material-dialog" catchtap="stop">
+    <view class="modal-heading"><text>{{t.modalTitle}}</text><button class="close-button" bindtap="closeMaterial" aria-label="{{t.close}}"><image src="/package-sewing-creatures/assets/close.svg" style="width:19rpx;height:20rpx"/></button></view>
+    <view class="modal-preview">
+      <view class="modal-fabric-board" style="width:{{boardWidth}}rpx;height:{{boardHeight}}rpx">
+        <image class="modal-fabric-image" src="{{selectedMaterial.image}}" mode="scaleToFill" />
+        <view
+          wx:for="{{selectedPieces}}"
+          wx:key="id"
+          class="modal-piece"
+          style="left:{{item.centerX}}rpx;top:{{item.centerY}}rpx;width:{{item.width}}rpx;height:{{item.height}}rpx;transform:translate(-50%,-50%) rotate({{item.angle}}deg)"
+        >
+          <image class="modal-piece-mask" src="{{item.mask}}" mode="aspectFit" />
+        </view>
+        <view
+          wx:for="{{selectedPieces}}"
+          wx:key="id"
+          class="modal-piece-label"
+          style="left:{{item.centerX}}rpx;top:{{item.centerY}}rpx"
+        >{{item.label}}</view>
+        <canvas type="2d" id="material-seam-canvas" class="modal-seam-canvas" />
+      </view>
+    </view>
+    <view class="selected-fabric">{{selectedMaterial.displayName}} · {{selectedMaterial.parts}}</view>
+  </view>
+</view>

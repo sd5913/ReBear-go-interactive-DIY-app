@@ -39,15 +39,15 @@ Object.assign(i18n.messages.en,{headline:'Turn treasured clothes\ninto memories 
 Object.assign(i18n.messages.zh, {
   headline: '旧衣服，新的陪伴', tagline: '把熟悉的布料，变成自己的小熊。', start: '开启新故事',
   note: '拍摄或选择一张旧衣照片', photoTitle: '上传布料', photoHint: '选择照片，标记布料并测量尺寸。',
-  camera: '拍摄照片', album: '从相册选择', sample: '使用示例照片', cancelSheet: '取消', error: '操作失败，请重试'
+  camera: '拍摄照片', album: '从相册选择', cancelSheet: '取消', error: '操作失败，请重试'
 });
 Object.assign(i18n.messages.en, {
   start: 'Start a New Story', note: 'Take or choose a photo of old clothing', photoTitle: 'Upload Fabric',
   photoHint: 'Choose a photo, mark the fabric and measure it.', camera: 'Take a Photo', album: 'Choose from Album',
-  sample: 'Use a Sample', cancelSheet: 'Cancel', error: 'Something went wrong. Please try again.'
+  cancelSheet: 'Cancel', error: 'Something went wrong. Please try again.'
 });
 Page({
-  data: { language: 'en', t: i18n.messages.en, sheet: false, guideVisible: false, photoBusy: false },
+  data: { language: 'en', t: i18n.messages.en, sheet: false, photoBusy: false },
   onLoad() {
     const language = i18n.getLanguage()
     this.setData({ language, t: i18n.messages[language] })
@@ -64,18 +64,11 @@ Page({
     if(this.data.photoBusy)return;
     let fabrics=[];
     try{const stored=wx.getStorageSync('rebear-fabrics');fabrics=Array.isArray(stored)?stored:[]}catch(_){}
-    if(!fabrics.length){this.setData({sheet:false,guideVisible:true});return}
+    if(!fabrics.length){wx.navigateTo({url:'/package-upload/pages/fabric/fabric?welcome=1'});return}
     this.setData({sheet:true});
   },
-  onUploadGuideComplete() { this.setData({ guideVisible:false, sheet:true }) },
-  onUploadGuideSkip() { this.setData({ guideVisible:false }) },
   closeSheet() { this.setData({ sheet: false }) },
   stop() {},
-  sample() {
-    if(this.data.photoBusy)return;
-    this.closeSheet()
-    wx.navigateTo({ url: '/pages/fabric/fabric?sample=1' })
-  },
   choosePhoto(event) {
     if(this.data.photoBusy)return;
     this.setData({photoBusy:true});

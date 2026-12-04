@@ -103,6 +103,6 @@ Page({
       wx.showToast({ title: this.data.t.saveError, icon: 'none' })
     }
   },
-  upload() { wx.reLaunch({ url: '/pages/fabric/fabric' }) },
+  upload() { wx.reLaunch({ url: '/package-upload/pages/fabric/fabric' }) },
   stop() {}
 })

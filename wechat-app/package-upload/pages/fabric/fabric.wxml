@@ -1,0 +1,60 @@
+<import src="../../../templates/upload-sheet.wxml"/>
+<view class="fabric-page">
+  <block wx:if="{{!editing}}">
+    <view class="fabric-guide">
+      <view class="fabric-guide-dialog"><text>{{t.uploadPrompt}}</text><view class="fabric-guide-tail" /></view>
+      <view class="fabric-guide-avatar"><image class="fabric-guide-avatar-image" src="/assets/art/bear-avatar.png" mode="aspectFit" /></view>
+    </view>
+    <view wx:if="{{!items.length}}" class="empty paper-card">
+      <image class="empty-bear-image" src="/assets/art/bear-sitting.png" mode="aspectFit"/>
+      <view class="empty-title">{{t.empty}}</view>
+      <view class="empty-hint">{{t.emptyHint}}</view>
+    </view>
+    <view wx:for="{{items}}" wx:key="id" class="card paper-card {{item.selected ? 'selected-card' : ''}}" data-id="{{item.id}}" bindtap="selectFabric">
+      <image src="{{item.image}}" class="thumb" mode="aspectFill" />
+      <view class="info">
+        <view class="card-title">{{t.fabric}} {{index+1}} {{item.name ? ' · '+item.name : ''}}</view>
+        <view class="actions">
+          <button class="edit-action" data-id="{{item.id}}" catchtap="edit">{{t.edit}}</button>
+          <button class="delete-icon" data-id="{{item.id}}" catchtap="remove" aria-label="{{t.remove}}"><view class="trash-symbol" /></button>
+        </view>
+      </view>
+      <text class="saved-badge">{{item.selected ? '✓ '+t.selected : t.saved}}</text>
+    </view><button class="wide {{items.length?'secondary':''}}" bindtap="add">{{t.add}}</button>
+    <view wx:if="{{t.libraryNote}}" class="library-note">{{t.libraryNote}}</view>
+    <view class="bottom with-nav"><button class="wide" disabled="{{!selectedCount}}" bindtap="preview">{{items.length?t.preview:t.disabled}}</button></view>
+  </block>
+  <block wx:else>
+    <view class="heading">{{t.mark}}</view>
+    <view class="intro">{{t.hint}}</view>
+    <movable-area class="photo-area">
+      <image src="{{image}}" mode="scaleToFill" class="photo" />
+      <movable-view class="selection" direction="all" x="{{x}}" y="{{y}}" style="width:{{selectionSize}}%;height:{{selectionSize}}%" bindchange="move" out-of-bounds="{{false}}"><text class="selection-label">{{t.sizeHint}}</text></movable-view>
+    </movable-area>
+    <view class="region-label">{{t.region}}</view>
+    <slider min="20" max="100" value="{{selectionSize}}" bindchange="resize" activeColor="#88715c" /><button class="plain" bindtap="choosePhoto">{{t.replace}}</button>
+    <view class="fields">
+      <view class="field"><text>{{t.width}}</text><input type="digit" value="{{width}}" data-field="width" bindinput="input" placeholder="38" /></view>
+      <view class="field"><text>{{t.height}}</text><input type="digit" value="{{height}}" data-field="height" bindinput="input" placeholder="42" /></view>
+    </view>
+    <view class="soft-note">{{t.measure}}</view>
+    <view class="bottom"><button class="wide" bindtap="save">{{t.save}}</button><button class="plain" bindtap="cancel">{{t.cancel}}</button></view>
+  </block>
+</view>
+<view wx:if="{{sheet}}" class="sheet-mask" bindtap="closeSheet">
+  <view class="sheet" catchtap="stop">
+    <view class="sheet-handle"></view>
+    <block wx:if="{{sheet==='photo'}}">
+      <template is="upload-sheet" data="{{t, language}}"/>
+    </block>
+    <block wx:else>
+      <view class="sheet-title">{{t.deleteTitle}}</view>
+      <view class="sheet-text">{{t.deleteHint}}</view><button class="dark" bindtap="deleteConfirmed">{{t.confirm}}</button><button bindtap="closeSheet">{{t.keep}}</button>
+    </block>
+  </view>
+</view>
+
+<canvas canvas-id="cropCanvas" class="crop-canvas" style="width:{{canvasWidth || 1000}}px;height:{{canvasHeight || 1000}}px" />
+<upload-guide visible="{{guideVisible}}" language="{{guideLanguage}}" bind:complete="onUploadGuideComplete" bind:skip="onUploadGuideSkip"/>
+
+<bottom-nav wx:if="{{!editing}}" active="fabric" language="{{language}}" bind:upload="add"/>

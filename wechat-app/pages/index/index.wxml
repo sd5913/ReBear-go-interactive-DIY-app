@@ -9,4 +9,3 @@
   <bottom-nav active="home" language="{{language}}"/>
 </view>
 <view wx:if="{{sheet}}" class="sheet-mask" bindtap="closeSheet"><view class="sheet" catchtap="stop"><view class="sheet-handle"></view><template is="upload-sheet" data="{{t, photoBusy, language}}"/></view></view>
-<upload-guide visible="{{guideVisible}}" language="{{language}}" bind:complete="onUploadGuideComplete" bind:skip="onUploadGuideSkip"/>

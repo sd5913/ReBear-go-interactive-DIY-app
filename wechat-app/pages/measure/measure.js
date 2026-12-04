@@ -119,5 +119,5 @@ Page({
   }
  },
  replace(){if(this.data.busy)return;wx.chooseMedia({count:1,mediaType:['image'],sourceType:['album','camera'],success:r=>{this.storedMeasurement=null;this.prepare(r.tempFiles[0].tempFilePath)}})},
- exit(){if(this.data.busy)return;if(this.saved&&this.returnTo==='fabric'){wx.redirectTo({url:'/pages/fabric/fabric'});return}const fallback=()=>wx.reLaunch({url:'/pages/fabric/fabric'});if(getCurrentPages().length>1)wx.navigateBack({fail:fallback});else fallback()}
+ exit(){if(this.data.busy)return;if(this.saved&&this.returnTo==='fabric'){wx.redirectTo({url:'/package-upload/pages/fabric/fabric'});return}const fallback=()=>wx.reLaunch({url:'/package-upload/pages/fabric/fabric'});if(getCurrentPages().length>1)wx.navigateBack({fail:fallback});else fallback()}
 })

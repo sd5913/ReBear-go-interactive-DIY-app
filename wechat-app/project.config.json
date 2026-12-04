@@ -5,71 +5,11 @@
     "ignore": [
       {
         "type": "folder",
-        "value": "assets/test-samples"
+        "value": "dev-assets"
       },
       {
-        "type": "file",
-        "value": "assets/bear-home.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/upload-guide/welcome-bear.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/art/app-icon.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/art/page-bg.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/art/fabric-corners.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/bear-material/temples.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/cashion-material/cashion-uv.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/rabbit-material/rabit-uv.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/rabbit2/rabbit2.glb"
-      },
-      {
-        "type": "file",
-        "value": "assets/rabbit2/rabbit2-uv.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/cat-material/cat-uv.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/cat2/趴趴猫_UV.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/whale/小鲸鱼_UV.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/cat3/张手小猫_UV.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/pocket-cat/pokcetcat-uv.png"
-      },
-      {
-        "type": "file",
-        "value": "assets/elephant/elephant-uv.png"
+        "type": "folder",
+        "value": "package-sewing/source-assets"
       }
     ],
     "include": []

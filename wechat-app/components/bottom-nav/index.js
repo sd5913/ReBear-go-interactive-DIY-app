@@ -12,7 +12,7 @@ Component({
     navigate(event) {
       const destination = event.currentTarget.dataset.id
       if (destination === this.data.active) return
-      const routes = { home: '/pages/index/index', fabric: '/pages/fabric/fabric', designs: '/pages/designs/index' }
+      const routes = { home: '/pages/index/index', fabric: '/package-upload/pages/fabric/fabric', designs: '/pages/designs/index' }
       wx.reLaunch({ url: routes[destination] })
     }
   }

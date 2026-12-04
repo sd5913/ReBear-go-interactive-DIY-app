@@ -23,7 +23,15 @@ Page({
       wx.showToast({ title: this.data.t.missing, icon: 'none' })
       return
     }
-    wx.navigateTo({ url: '/package-sewing/pages/guide/index?id=' + encodeURIComponent(this.id) })
+    const roots = {
+      bear: 'package-sewing',
+      rabbit: 'package-sewing-rabbits', rabbit2: 'package-sewing-rabbits',
+      cat: 'package-sewing-cats', cat2: 'package-sewing-cats', cat3: 'package-sewing-cats',
+      cushion: 'package-sewing-home', elephant: 'package-sewing-home',
+      'pocket-cat': 'package-sewing-creatures', whale: 'package-sewing-creatures'
+    }
+    const root = roots[getModel(record.modelId).id] || 'package-sewing'
+    wx.navigateTo({ url: `/${root}/pages/guide/index?id=` + encodeURIComponent(this.id) })
   },
   back() { wx.reLaunch({ url: '/pages/designs/index' }) },
   stop() {}
