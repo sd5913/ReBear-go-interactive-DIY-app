@@ -1,0 +1,45 @@
+name: ReBear web build
+
+on:
+  pull_request:
+    paths:
+      - 'html presentation 2/**'
+      - 'wechat-app/utils/**'
+      - '.github/workflows/rebear-web.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 'html presentation 2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: 'html presentation 2/pnpm-lock.yaml'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc --noEmit
+      - run: pnpm build
+      - name: Check runtime assets
+        run: |
+          test -s dist/sw.js
+          test -s dist/manifest.webmanifest
+          if grep -rIl '^version https://git-lfs.github.com/spec/v1$' dist; then
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rebear-web
+          path: 'html presentation 2/dist'
+          if-no-files-found: error
