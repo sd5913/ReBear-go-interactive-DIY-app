@@ -141,7 +141,6 @@ Key settings are documented in `wechat-app/project.config.json`, including the M
 - November 12: [https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024815](https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024815)
 - November 19: [https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024816](https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024816)
 - November 26: [https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024817](https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024817)
-- December 3: **[PLACEHOLDER: Add the final tutor review record URL here.]**
 - December 4: [https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024818](https://github.com/orgs/sd5913/projects/20?pane=issue&itemId=287024818)
 
 ### Weekly Progress
