@@ -38,6 +38,10 @@ jobs:
           if grep -rIl '^version https://git-lfs.github.com/spec/v1$' dist; then
             exit 1
           fi
+      - name: Test Pages-style offline navigation
+        run: |
+          npm install --prefix "$RUNNER_TEMP/rebear-browser" --no-save --no-package-lock playwright-core@1.62.1
+          NODE_PATH="$RUNNER_TEMP/rebear-browser/node_modules" CHROMIUM_PATH="$(command -v google-chrome)" node --test tests/pages-offline.test.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: rebear-web
