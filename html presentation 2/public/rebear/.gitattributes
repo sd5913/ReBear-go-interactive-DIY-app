@@ -1,0 +1,3 @@
+# Optimized runtime assets are regular Git blobs.
+*.webp -filter -diff -merge -text
+*.png -filter -diff -merge -text
